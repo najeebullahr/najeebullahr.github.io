@@ -41,7 +41,7 @@
         <li><a href="#skills">Skills</a></li>
         <li><a href="#certificates">Certificates</a></li>
         <li><a href="#publications">Publications</a></li>
-        <!--<li><a href="#contact">Contact</a></li>-->
+        <li><a href="#contact">Contact</a></li>
       </ul>
 
       <!-- 🌗 Theme Toggle -->
@@ -55,7 +55,7 @@
   <section id="home" class="hero">
     <div class="hero-content">
       <div class="profile-wrapper">
-    <img src="image/najeeb.jpg" alt="Najeeb Ullah"
+    <img src="image/najeeb dp.jpg" alt="Najeeb Ullah"
      style="width:180px;height:180px;object-fit:cover;object-position:center 25%;border-radius:50%;border:4px solid white;" />
       </div>
       
@@ -71,8 +71,8 @@
         <a href="#contact" class="btn secondary">Contact Me</a>
       </div>
 
-      <div class="university-tag">
-        <p class="university glow-pulse">
+      <div class="university-tag" style="text-align:center;width:100%;display:flex;justify-content:center;">
+        <p class="university glow-pulse" style="margin:0;text-align:center;">
           🎓
           <a href="https://www.ntpu.edu.tw/" target="_blank" class="link-highlight">
             National Taipei University, Taiwan
@@ -194,15 +194,50 @@
     <h2>Research Projects</h2>
     <div class="project-grid">
 
-      <!-- 🦷 Dental Implant Detection -->
+      <!-- ══════════════ 🔵 ONGOING PROJECTS — left / first ══════════════ -->
+
+      <!-- 1️⃣ NTCIR-19 Japanese Medical Emergency Classification -->
       <div class="project-card ongoing">
         <span class="status ongoing">Ongoing</span>
         <span class="date">
-          <h5>05-2025 – Present</h5>
+          <h5>2025 – Present</h5>
+        </span>
+        <h3>NTCIR-19: Japanese Medical Emergency Classification</h3>
+        <p>
+          Participating in the <strong>NTCIR-19 MedNLP Shared Task</strong>, hosted by
+          <strong>National Institute of Informatics (NII), Tokyo</strong>.<br><br>
+          Developing <strong>transformer-based NLP models</strong> to classify Japanese medical
+          emergency records for AI-driven clinical triage and decision support in Japanese healthcare systems.
+        </p>
+      </div>
+
+      <!-- 2️⃣ Fatigue Detection -->
+      <div class="project-card ongoing">
+        <span class="status ongoing">Ongoing</span>
+        <span class="date">
+          <h5>02-2025 – Present</h5>
+        </span>
+        <h3>Effect of Exercise on Human Fatigue and Performance in Healthy Individuals</h3>
+        <p>
+          An <strong>ongoing research project</strong> analyzing physical fatigue through
+          <strong>biosignal data (sEMG &amp; EEG)</strong> using <strong>deep learning</strong> techniques.<br><br>
+          Evaluating muscle activity and performance changes to build real-time fatigue prediction
+          and recovery models for smart healthcare applications.
+        </p>
+        <a href="presentation/fatigue_presentation.pdf" target="_blank" class="ppt-btn">🎥 View Presentation</a>
+      </div>
+
+      <!-- ══════════════ 🟢 COMPLETED PROJECTS — right / last ══════════════ -->
+
+      <!-- 3️⃣ Dental Implant Detection -->
+      <div class="project-card completed">
+        <span class="status completed">Completed</span>
+        <span class="date">
+          <h5>05-2025 – 10-2025</h5>
         </span>
         <h3>Development of a Deep Learning for Dental Implant Detection in Panoramic Radiographs</h3>
         <p>
-          Developing an intelligent <strong>CNN-based deep learning model</strong> to automatically detect dental
+          Developed an intelligent <strong>CNN-based deep learning model</strong> to automatically detect dental
           implants in panoramic radiographs, improving <strong>diagnostic accuracy</strong> and <strong>workflow
             efficiency</strong> in clinical dentistry.
         </p>
@@ -211,67 +246,72 @@
         </p>
       </div>
 
-      <!-- 2️⃣ Breast Cancer Awareness Chatbot -->
-      <div class="project-card ongoing">
-
-        <span class="status ongoing">Ongoing</span>
+      <!-- 4️⃣ Breast Cancer Awareness Chatbot -->
+      <div class="project-card completed">
+        <span class="status completed">Completed</span>
         <span class="date">
-          <h5>06-2025 – Present</h5>
+          <h5>06-2025 – 10-2025</h5>
         </span>
         <h3>SmartCare: An AI Chatbot for Breast Cancer Awareness</h3>
         <p>
-          A <strong>departmental AI project</strong> designed to promote early awareness of breast cancer
+          A <strong>departmental AI project</strong> promoting early awareness of breast cancer
           through an interactive chatbot built with <strong>Natural Language Processing (NLP)</strong> and
           <strong>PyTorch.</strong><br><br>
           The system provides users with informative guidance on symptoms, prevention, and screening support.
         </p>
       </div>
 
-
-      <!-- 3️⃣ Fatigue Detection -->
+      <!-- 5️⃣ Breast Cancer CAD System -->
       <div class="project-card completed">
-        <span class="date">
-          <h5>02-2025 – 09-2025</h5>
-        </span>
         <span class="status completed">Completed</span>
-        <h3>Effect of Exercise on Human Fatigue and Performance in Healthy Individuals</h3>
+        <span class="date">
+          <h5>07-2025 – 11-2025</h5>
+        </span>
+        <h3>Breast Cancer CAD System Using Deep Learning</h3>
         <p>
-          A <strong>completed research project</strong> focused on analyzing physical fatigue through
-          <strong>biosignal data</strong> using <strong>deep learning</strong> techniques.<br><br>
-          The study evaluated muscle activity and performance changes to better understand
-          fatigue prediction and recovery patterns.
+          Developed a <strong>Computer-Aided Detection (CAD)</strong> system using
+          <strong>CNNs and transfer learning</strong> to classify breast cancer from mammography images
+          with high diagnostic accuracy.<br><br>
+          Supervised by <strong>Prof. Min-Yuh Day</strong> at IFIT Lab, NTPU.
         </p>
-
-        <a href="presentation/fatigue_presentation.pdf" target="_blank" class="ppt-btn">🎥 View Presentation</a>
       </div>
 
-      <!-- 4️⃣ University Chatbot -->
+      <!-- 6️⃣ PPOULLMEHR Diabetes Prediction -->
       <div class="project-card completed">
-        <div class="project-header">
-          <span class="date">
-            <h5>03-2022 – 01-2023</h5>
-          </span>
-          <span class="status completed">Completed</span>
-        </div>
+        <span class="status completed">Completed</span>
+        <span class="date">
+          <h5>08-2025 – 11-2025</h5>
+        </span>
+        <h3>PPOULLMEHR: LLaMA-Based Diabetes Prediction</h3>
+        <p>
+          Built a <strong>diabetes risk prediction</strong> system fine-tuning
+          <strong>LLaMA 3.2</strong> with clinical health indicators using
+          <strong>Prompt-based learning and LoRA</strong> for accurate patient-level assessment.<br><br>
+          Validated on standard clinical datasets with strong precision and recall metrics.
+        </p>
+      </div>
 
+      <!-- 8️⃣ University Chatbot -->
+      <div class="project-card completed">
+        <span class="status completed">Completed</span>
+        <span class="date">
+          <h5>03-2022 – 01-2023</h5>
+        </span>
         <h3>HU-University AI Chatbot</h3>
         <p>
           A <strong>text-based AI assistant</strong> developed using
           <strong>Natural Language Processing (NLP)</strong> and <strong>TensorFlow</strong>
           to automate university inquiries about admissions, merit, sports, and campus services.
         </p>
-
         <a href="presentation/university_chatbot_demo.mp4" target="_blank" class="ppt-btn">🎥 View Presentation</a>
       </div>
 
-
-      <!-- 4️⃣ Weed Detection -->
+      <!-- 9️⃣ Weed Detection -->
       <div class="project-card completed">
+        <span class="status completed">Completed</span>
         <span class="date">
           <h5>03-2023 – 02-2024</h5>
         </span>
-        <span class="status completed">Completed</span>
-
         <h3>AI-Based Weed Detection in Agriculture (FYP)</h3>
         <p>
           Built an <strong>AI model</strong> using <strong>InceptionV3</strong> and
@@ -279,9 +319,9 @@
           Integrated <strong>Flask</strong> and <strong>OpenCV</strong> to create a web app
           that helps farmers identify weeds and make data-driven field decisions.
         </p>
-
         <a href="presentation/weed_detection_presentation.pdf" target="_blank" class="ppt-btn">🎥 View Presentation</a>
       </div>
+
     </div>
   </section>
   <!-- ⚙️ Skills -->
@@ -306,7 +346,7 @@
 
       <div class="skill-card">
         <h3>🌐 Languages</h3>
-        <p>English · Urduo</p>
+        <p>English · Urdu</p>
       </div>
     </div>
   </section>
@@ -404,19 +444,56 @@
         <i class="fa-brands fa-linkedin"></i> LinkedIn
       </a>
     </div>
+  </section>
 
-</body>
+  <!-- ⬆️ Back to Top -->
+  <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
 
-<body>
-  <main>
-    <!-- All your sections here -->
-    <section id="about"></section>
-  </main>
+  <!-- 🤖 AI Chatbot Widget -->
+  <div class="chatbot-wrapper">
+    <button class="chatbot-fab" id="chatbotToggle" title="Chat with Najeeb's AI Assistant">
+      <span class="fab-icon">💬</span>
+      <span class="fab-ping"></span>
+    </button>
+
+    <div class="chatbot-window" id="chatbotWindow">
+      <div class="chat-header">
+        <div class="chat-avatar">🤖</div>
+        <div class="chat-info">
+          <h4>Najeeb's AI Assistant</h4>
+          <span class="online-dot">● Online</span>
+        </div>
+        <button class="chat-close" id="chatClose">✕</button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg bot-msg">
+          <div class="msg-bubble">
+            👋 Hi! I'm Najeeb's AI assistant. Ask me about his <strong>research</strong>,
+            <strong>education</strong>, <strong>skills</strong>, or anything else!
+          </div>
+        </div>
+        <div class="chat-suggestions">
+          <button class="suggestion-btn">🔬 Research</button>
+          <button class="suggestion-btn">🎓 Education</button>
+          <button class="suggestion-btn">💻 Skills</button>
+          <button class="suggestion-btn">📬 Contact</button>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Ask me anything..." autocomplete="off" />
+        <button id="chatSend" title="Send">➤</button>
+      </div>
+    </div>
+  </div>
 
   <footer>
-    <p> 2025 Najeeb Ullah. Built with ❤️ creativity, and AI.</p>
+    <p>© 2025 Najeeb Ullah. Built with ❤️ creativity, and AI.</p>
   </footer>
-   <!-- 📄 Scripts -->
+
+  <!-- 📄 Scripts -->
   <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
 </body>
 </html>
