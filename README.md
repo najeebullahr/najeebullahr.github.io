@@ -1,69 +1,239 @@
-# Najeeb Ullah — GitHub Pages Portfolio Starter
+# Najeeb Ullah — Academic Portfolio
 
-This is an independent, responsive HTML/CSS/JavaScript portfolio starter based on the layout discussed with ChatGPT. No framework, database, or installation required.
+**Personal Academic Portfolio | Research Projects | Publications | Conferences | GitHub Activity**
 
-## Version 2 updates
+Welcome to my academic portfolio, a responsive website highlighting my academic background, research experience, scientific publications, conference participation, technical skills, and professional achievements.
 
-- Navbar: **Home** instead of NU; Contact replaced by **GitHub**.
-- Separate `github.html` with profile, public repositories, languages, recent public activity, and repository links.
-- **Important:** Open `assets/js/github.js` and replace `YOUR_GITHUB_USERNAME` with your exact GitHub username. GitHub public API data is live, and its unauthenticated rate limits may apply. The recent-activity chart is a 91-day view of returned public events, not an all-time or complete annual contribution history.
-- Project, publication, conference, certificate, and award totals are calculated from the entries in `assets/js/main.js`, not hardcoded.
-- Semester tabs: Master's 1st Fall, 1st Spring, 2nd Fall, 2nd Spring.
-- Light/dark theme button; preference is remembered in the browser.
-- Compact footer inspired by the supplied screenshot.
+The website is developed using HTML5, CSS3, and vanilla JavaScript. It is hosted on GitHub Pages and designed for desktop, tablet, and mobile devices.
 
-## Version 3 updates
+**Live Website:** https://najeebullahr.github.io/
 
-- Desktop navigation links are centered between **Home** on the left and the theme button on the right.
-- Pagination appears automatically when there are more entries than fit on one page. It uses left/right arrows, clickable dots, and a page number.
-- Default page sizes: Education 4, Research Projects 3, Publications 5, Conferences 3, Certifications & Awards 3, and Master's Courses 3.
-- If a section has only one page of content, the pagination is hidden. Add additional entries to the arrays in `assets/js/main.js` and the controls will appear automatically.
+**GitHub:** https://github.com/najeebullahr
 
-## Install in your existing Windows project
+**LinkedIn:** https://www.linkedin.com/in/najeebullahr
 
-1. Extract the ZIP.
-2. Open the extracted `portfolio-starter` folder.
-3. Copy its **contents** into `F:\najeebullah.github.io`. Do not nest the folder itself.
-4. Your existing empty `index.html`, `assets/css/style.css`, and `assets/js/main.js` should be replaced with the provided starter files. Back up any files you have already edited before copying.
-5. Open `index.html` in a browser, or use VS Code Live Server.
+---
 
-## Add your real profile and banner images
+## 1. Portfolio Overview
 
-Place:
-- `assets/images/profile/profile.jpg`
-- `assets/images/background/banner.jpg`
+The portfolio provides an organized presentation of my academic and research activities, with a particular focus on artificial intelligence, deep learning, medical image analysis, healthcare informatics, and natural language processing.
 
-Append this to `assets/css/style.css`:
+The website includes the following sections:
 
-```css
-.portrait { background: url('../images/profile/profile.jpg') center/cover no-repeat; }
-.portrait span { display: none; }
-.banner-placeholder { background: linear-gradient(#ffffffaa,#ffffffdd), url('../images/background/banner.jpg') center/cover no-repeat; }
-.banner-placeholder small { display: none; }
+- **Home:** Personal introduction, academic affiliation, and research interests.
+- **About Me:** Academic background and professional profile.
+- **Education:** Educational qualifications and academic information.
+- **Research & Work Experience:** Research positions, responsibilities, and technical expertise.
+- **Research Projects:** Selected research projects with preview images and information-request options.
+- **Publications:** Scientific publications and conference papers.
+- **Conferences:** Academic conferences, presentations, and participation records.
+- **Certifications & Awards:** Professional certifications, academic achievements, and recognition.
+- **Master's Courses:** Coursework organized by academic semester.
+- **GitHub Statistics:** Public GitHub repositories, contribution activity, and development information.
+- **Contact:** Professional communication through email, GitHub, and LinkedIn.
+
+---
+
+## 2. Key Website Features
+
+### Responsive Design
+
+The website supports desktop and mobile layouts, including navigation controls, responsive research cards, and optimized content spacing.
+
+### Light and Dark Themes
+
+Visitors can switch between light and dark display modes. Their selected preference is saved locally in the browser.
+
+### Dynamic Content
+
+Research projects, publications, conferences, education, experience, certifications, awards, and courses are organized through structured JavaScript and JSON data.
+
+### Pagination and Filtering
+
+Selected portfolio sections support pagination, allowing visitors to browse entries without displaying all records simultaneously.
+
+### Research and Presentation Requests
+
+The portfolio provides email-based request options for selected research documents, presentations, and other academic materials.
+
+These controls do not automatically publish or distribute private documents.
+
+### NURA AI — Research Companion
+
+A floating NURA AI interface is included as a planned academic-assistance feature. Its current implementation provides a preview of the interface and indicates that the functionality is coming soon.
+
+### Curriculum Vitae Requests
+
+Visitors can request a curriculum vitae through an email-based contact option.
+
+### GitHub Activity Dashboard
+
+A dedicated `github.html` page displays publicly available GitHub profile information, repositories, activity information, and contribution visualizations.
+
+The dashboard uses public GitHub data sources. API availability, rate limits, and third-party contribution-data availability may affect displayed results.
+
+---
+
+## 3. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Website structure and semantic content |
+| CSS3 | Styling, responsive layouts, and themes |
+| JavaScript | Interactions, content rendering, and pagination |
+| JSON | Structured academic portfolio information |
+| GitHub REST API | Public GitHub profile and repository information |
+| GitHub Pages | Static website hosting |
+| Git and GitHub | Version control and website deployment |
+
+The website does not require a backend server, database service, or JavaScript framework.
+
+---
+
+## 4. Project Structure
+
+```text
+najeebullahr.github.io/
+│
+├── index.html
+├── github.html
+├── 404.html
+├── robots.txt
+├── sitemap.xml
+├── README.md
+│
+├── assets/
+│   ├── css/
+│   │   ├── style.css
+│   │   └── responsive.css
+│   │
+│   ├── js/
+│   │   ├── main.js
+│   │   ├── github.js
+│   │   ├── courses.js
+│   │   └── filters.js
+│   │
+│   ├── images/
+│   │   ├── background/
+│   │   ├── conferences/
+│   │   └── conferences_awards/
+│   │
+│   └── docs/
+│       ├── conferences/
+│       └── project/
+│
+├── data/
+│   ├── awards.json
+│   ├── certifications.json
+│   ├── conferences.json
+│   ├── courses.json
+│   ├── education.json
+│   ├── experience.json
+│   ├── projects.json
+│   └── publications.json
+│
+└── projects/
+    ├── breast-cancer.html
+    ├── dental-implant.html
+    ├── diabetes-prediction.html
+    ├── fatigue-detection.html
+    └── ntcir-triage.html
 ```
 
-## Add PDF and PPTX presentations
+---
 
-For example, save:
+## 5. Running the Website Locally
 
-- `assets/docs/courses/semester-3/healthcare-informatics/presentation.pdf`
-- `assets/docs/courses/semester-3/healthcare-informatics/presentation.pptx`
+1. Clone the repository:
 
-Then edit the matching course object in `assets/js/main.js`:
-
-```js
-{semester:"3",title:"Healthcare Informatics (M5168)",
- description:"Course presentation",
- pdf:"assets/docs/courses/semester-3/healthcare-informatics/presentation.pdf",
- pptx:"assets/docs/courses/semester-3/healthcare-informatics/presentation.pptx"}
+```bash
+git clone https://github.com/najeebullahr/najeebullahr.github.io.git
 ```
 
-Use PDFs for easy browser viewing, and PPTX files for optional downloads.
+2. Open the cloned project directory in Visual Studio Code.
 
-## Before publication
+3. Start a local development server, such as the VS Code Live Server extension.
 
-- Review dates, exact degree name, and descriptions.
-- Replace example email, GitHub, and LinkedIn links.
-- Add only verified publication statuses and publicly shareable files.
-- Obtain permission before uploading restricted coursework, patient data, or unpublished research.
-- The existing empty `data/` and `projects/` files in your Windows folder may remain. This starter does not use them yet.
+4. Open `index.html` to view the homepage.
+
+5. Open `github.html` to view the GitHub activity dashboard.
+
+A local development server is recommended for testing JavaScript features that request local JSON files.
+
+---
+
+## 6. Updating Portfolio Content
+
+Academic information is maintained in the website's JavaScript and JSON files.
+
+Important files include:
+
+- `assets/js/main.js` — Main portfolio functionality and section rendering.
+- `assets/js/github.js` — GitHub dashboard logic and public API integration.
+- `assets/js/courses.js` — Course-related functionality.
+- `assets/js/filters.js` — Filtering functionality.
+- `data/projects.json` — Research project records.
+- `data/publications.json` — Publication records.
+- `data/conferences.json` — Conference records.
+- `data/experience.json` — Research and professional experience records.
+
+Before editing any file, review the existing data structure and related JavaScript functions to maintain compatibility.
+
+---
+
+## 7. GitHub Pages Deployment
+
+The website is deployed from the GitHub repository:
+
+https://github.com/najeebullahr/najeebullahr.github.io
+
+To publish updates from a connected local Git repository:
+
+```bash
+git add -A
+git commit -m "Update academic portfolio"
+git push origin main
+```
+
+GitHub Pages will publish the updated website according to the repository's configured deployment workflow.
+
+The live website remains available at:
+
+https://najeebullahr.github.io/
+
+---
+
+## 8. Research Data and Document Availability
+
+This portfolio is intended to present publicly shareable summaries of academic and research activities.
+
+Some research projects involve restricted clinical datasets, private implementation code, unpublished manuscripts, or confidential experimental outputs. Such materials are not made publicly available through this repository.
+
+Project and conference preview images are provided for informational purposes.
+
+Requests for additional academic materials may be submitted through the contact options. Access to any requested material remains subject to institutional policies, research agreements, intellectual property considerations, and applicable permissions.
+
+---
+
+## 9. Contact
+
+For academic collaboration, research communication, or professional inquiries:
+
+**Najeeb Ullah**
+
+- **Email:** nuhm410@gmail.com
+- **GitHub:** https://github.com/najeebullahr
+- **LinkedIn:** https://www.linkedin.com/in/najeebullahr
+- **Portfolio:** https://najeebullahr.github.io/
+
+---
+
+## 10. Project Status
+
+**Status:** Published — Actively Maintained
+
+The portfolio may be updated to reflect new research projects, publications, conference presentations, academic achievements, and professional developments.
+
+---
+
+© 2026 Najeeb Ullah. All rights reserved.
