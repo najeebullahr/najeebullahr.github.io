@@ -1,0 +1,4946 @@
+/*==========================================================================
+   NAJEEB ULLAH — ACADEMIC PORTFOLIO
+   Maintenance notes:
+   - Existing colors, dimensions, selectors, and declarations are preserved.
+   - Repeated selectors are intentional cascade overrides; order matters.
+   - Edit image paths relative to assets/css/style.css.
+   - Check light and dark modes plus mobile layout after future modifications.
+   ==========================================================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville&display=swap');
+
+/*==========================================================================
+   01. DESIGN TOKENS — Global colors and base theme variables.
+   Future changes: edit deliberately; later matching selectors may override it.
+   ==========================================================================*/
+
+:root {
+  --navy: #123b5d;
+  --cyan: #00a6c8;
+  --ink: #263746;
+  --muted: #708494;
+  --surface: #f5f9fc;
+  --line: #dce6ee;
+}
+
+/*==========================================================================
+   02. DOCUMENT BASE — Box sizing, typography, links, and container.
+   Future changes: edit deliberately; later matching selectors may override it.
+   ==========================================================================*/
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', Arial, sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 28px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  left: 10px;
+  top: 10px;
+  z-index: 100;
+  background: white;
+  padding: 12px;
+}
+
+/*==========================================================================
+   03. HERO — Banner, portrait, heading, and research button.
+   Future changes: edit deliberately; later matching selectors may override it.
+   ==========================================================================*/
+
+.hero {
+  height: 490px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.banner-placeholder {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #d0e4eb, #f9fafb 55%, #c9dde7);
+  opacity: .95;
+}
+
+.banner-placeholder:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #ffffff77, #ffffffac);
+}
+
+.banner-placeholder small {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  color: #567387;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  padding: 40px 15px;
+}
+
+.portrait {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #214668, #6fbed0);
+  border: 8px solid #ffffffcf;
+  box-shadow: 0 9px 25px #183c562c;
+  margin: 0 auto 15px;
+  display: grid;
+  place-items: center;
+}
+
+.portrait span {
+  font: 42px Georgia, serif;
+  color: white;
+}
+
+.hero h1 {
+  font: normal clamp(38px, 5vw, 58px) 'Libre Baskerville', Georgia, serif;
+  margin: 10px 0;
+  color: #243747;
+}
+
+.hero p {
+  margin: 5px;
+}
+
+.subtitle {
+  font-size: 20px;
+}
+
+.hero-btn {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 10px 22px;
+  border-radius: 30px;
+  background: var(--navy);
+  text-decoration: none;
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/*==========================================================================
+   04. NAVIGATION — Sticky menu and responsive links.
+   Future changes: edit deliberately; later matching selectors may override it.
+   ==========================================================================*/
+
+.navbar {
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 4px 20px #16324c1c;
+}
+
+.nav-wrap {
+  max-width: 1380px;
+  min-height: 70px;
+  margin: auto;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.brand {
+  text-decoration: none;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 22px;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 16px 0;
+}
+
+.nav-links a:hover {
+  color: var(--cyan);
+}
+
+.menu-button {
+  display: none;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  padding: 7px 13px;
+  font: inherit;
+}
+
+/*==========================================================================
+   05. SECTION LAYOUT — Headings, backgrounds, and filters.
+   Future changes: edit deliberately; later matching selectors may override it.
+   ==========================================================================*/
+
+.section {
+  padding: 80px 0;
+}
+
+.tinted {
+  background: var(--surface);
+}
+
+.introduction {
+  text-align: center;
+  max-width: 860px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: .18em;
+}
+
+.introduction h2 {
+  font: normal 30px Georgia, serif;
+  color: var(--navy);
+}
+
+.introduction>p:last-child {
+  font-size: 18px;
+  color: #5d7081;
+}
+
+.section-title {
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  text-align: center;
+  font-size: clamp(26px, 3vw, 40px);
+  margin: 0 0 35px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.section-title:before,
+.section-title:after {
+  content: '';
+  height: 1px;
+  background: #cbd8de;
+  flex: 1;
+}
+
+.section-note {
+  text-align: center;
+  color: var(--muted);
+  margin-top: -17px;
+  margin-bottom: 30px;
+}
+
+.toolbar,
+.filters {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 20px 0 35px;
+}
+
+.toolbar select,
+.filters button {
+  font: inherit;
+  padding: 10px 15px;
+  border: 1px solid #bfd6e0;
+  border-radius: 5px;
+  background: #e7f4f8;
+  color: #284e63;
+}
+
+.filters button {
+  cursor: pointer;
+}
+
+.filters button.active {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+
+/*==========================================================================
+   06. CARDS — Shared grid, media placeholders, tags, and links.
+   Future changes: edit deliberately; later matching selectors may override it.
+   ==========================================================================*/
+
+.grid {
+  display: grid;
+  gap: 25px;
+}
+
+.grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card {
+  background: white;
+  box-shadow: 0 9px 25px #1b465c14;
+  border: 1px solid #e8eef2;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.media {
+  height: 190px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #153c5c, #159bb5);
+  color: #effeff;
+  position: relative;
+}
+
+.media:nth-child(odd) {
+  background: linear-gradient(135deg, #264564, #2589a4);
+}
+
+.media strong {
+  font-size: 29px;
+  letter-spacing: .06em;
+}
+
+.media small {
+  position: absolute;
+  right: 12px;
+  bottom: 9px;
+  font-size: 10px;
+  letter-spacing: .04em;
+}
+
+.card-body {
+  padding: 23px;
+  flex: 1;
+}
+
+.card h3 {
+  font-size: 20px;
+  margin: 0 0 10px;
+  line-height: 1.4;
+  color: var(--navy);
+}
+
+.card p {
+  color: #5f7181;
+  margin: 8px 0;
+}
+
+.card-foot {
+  padding: 14px 23px;
+  background: #fbfcfd;
+  border-top: 1px solid #eef2f5;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  background: #e6f3f8;
+  color: #18788d;
+  border-radius: 30px;
+  padding: 3px 10px;
+  margin: 9px 5px 0 0;
+}
+
+.disabled {
+  color: #85949f;
+  font-size: 12px;
+  display: block;
+  margin-top: 12px;
+}
+
+.card a {
+  font-weight: 700;
+  color: #087e9d;
+  text-decoration: none;
+}
+
+/*==========================================================================
+   07. EXPERIENCE / PUBLICATIONS / INSTITUTIONS.
+   Future changes: edit deliberately; later matching selectors may override it.
+   ==========================================================================*/
+
+.timeline {
+  border-left: 3px solid #b6dce6;
+  margin-left: 25px;
+  padding-left: 38px;
+}
+
+.job {
+  background: #1c2b3d;
+  color: #dce7ef;
+  border-left: 5px solid var(--cyan);
+  border-radius: 13px;
+  margin: 25px 0;
+  padding: 26px 31px;
+  position: relative;
+  box-shadow: 0 12px 28px #142a411b;
+}
+
+.job:before {
+  content: '';
+  position: absolute;
+  left: -52px;
+  top: 32px;
+  width: 17px;
+  height: 17px;
+  border: 4px solid white;
+  box-shadow: 0 0 0 2px #a8d6e0;
+  background: var(--cyan);
+  border-radius: 50%;
+}
+
+.job h3 {
+  color: white;
+  margin: 14px 0 3px;
+}
+
+.job p {
+  margin: 6px 0;
+}
+
+.job .organization {
+  color: #65d1e0;
+  font-weight: 700;
+}
+
+.date {
+  display: inline-block;
+  border-radius: 25px;
+  background: #008ba5;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+}
+
+.publication {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--cyan);
+  border-radius: 8px;
+  padding: 23px;
+  margin: 14px 0;
+}
+
+.publication h3 {
+  margin: 0 0 8px;
+}
+
+.publication p {
+  margin: 6px 0;
+  color: #637485;
+}
+
+.empty {
+  grid-column: 1/-1;
+  text-align: center;
+  background: white;
+  border: 1px dashed #c5dbe5;
+  border-radius: 14px;
+  padding: 45px;
+  color: var(--muted);
+}
+
+.schools {
+  text-align: center;
+}
+
+.school-icon {
+  height: 115px;
+  width: 115px;
+  border-radius: 50%;
+  background: #eff7fa;
+  border: 2px solid #bbd7e4;
+  color: var(--navy);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  font: 28px Georgia, serif;
+}
+
+.schools h3 {
+  margin: 0;
+}
+
+.schools p {
+  color: var(--muted);
+}
+
+/*==========================================================================
+   08. FOOTER — Social links and copyright text.
+   Future changes: edit deliberately; later matching selectors may override it.
+   ==========================================================================*/
+
+footer {
+  background: #172635;
+  color: white;
+  text-align: center;
+  padding: 70px 0 25px;
+}
+
+footer h2 {
+  font-size: 33px;
+  margin: 7px 0;
+}
+
+footer p {
+  color: #c9d7e2;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  flex-wrap: wrap;
+  margin: 30px 0 50px;
+}
+
+.footer-links a,
+.footer-links span {
+  border: 1px solid #6e879b;
+  border-radius: 25px;
+  padding: 10px 16px;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.copyright {
+  border-top: 1px solid #405366;
+  padding-top: 25px;
+  font-size: 12px;
+}
+
+/* Version 2: left-weighted navigation, section totals, GitHub page, compact footer, dark mode. */
+
+.nav-wrap {
+  justify-content: flex-start;
+  gap: 26px;
+}
+
+.brand {
+  font-size: 20px;
+  color: #205e8e;
+  white-space: nowrap;
+}
+
+.nav-links {
+  justify-content: flex-start;
+  gap: 15px;
+  flex: 1;
+}
+
+.nav-links a {
+  font-size: 12px;
+}
+
+.github-nav {
+  border: 1px solid #2f77af;
+  border-radius: 999px;
+  color: #236ba4 !important;
+  padding: 7px 13px !important;
+  white-space: nowrap;
+}
+
+.theme-toggle {
+  border: 1px solid #b8d6e2;
+  background: #f2f9fc;
+  color: #14516d;
+  border-radius: 50%;
+  min-width: 38px;
+  height: 38px;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.total-counter {
+  background: #52aec9;
+  color: #fff;
+  border-radius: 999px;
+  padding: 12px 25px;
+  font-size: 19px;
+  display: table;
+  margin: 0 auto 24px;
+  box-shadow: 0 5px 13px #1b63872b;
+  font-weight: 500;
+}
+
+.total-counter strong {
+  font-size: 23px;
+}
+
+.counter-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.counter-row .total-counter {
+  margin: 0 0 22px;
+}
+
+.course-card {
+  border: 6px solid #202f40;
+  background: #202f40;
+}
+
+.course-card .media {
+  border-radius: 10px;
+}
+
+.course-card .card-body {
+  background: white;
+}
+
+footer {
+  background: #232323;
+  padding: 26px 0 0;
+}
+
+footer .footer-heading {
+  margin: 0 0 17px;
+  color: #f6f6f6;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+footer .footer-icons {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.footer-icons a {
+  width: 53px;
+  height: 53px;
+  border-radius: 50%;
+  background: #d5d7db;
+  color: #272b31;
+  text-decoration: none;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+footer .copyright {
+  margin: 0 -28px;
+  background: #191919;
+  padding: 15px;
+  color: #8c939a;
+  font-size: 12px;
+  border: 0;
+}
+
+/*==========================================================================
+   09. GITHUB PAGE — Profile, language charts, metrics, activity.
+   Future changes: edit deliberately; later matching selectors may override it.
+   ==========================================================================*/
+
+.github-page {
+  background: #f2f4f7;
+  min-height: 100vh;
+}
+
+.github-top {
+  background: #17233b;
+  color: #fff;
+}
+
+.github-top-inner {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  padding-top: 17px;
+  padding-bottom: 17px;
+}
+
+.github-top a {
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 12px;
+  border: 1px solid #62718b;
+  border-radius: 25px;
+}
+
+.github-top h1 {
+  flex: 1;
+  font-size: 21px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.github-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 25px;
+  padding-top: 35px;
+  padding-bottom: 70px;
+}
+
+.github-panel {
+  background: #fff;
+  border-radius: 19px;
+  padding: 30px;
+  box-shadow: 0 8px 24px #22324713;
+}
+
+.github-identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.github-identity h2 {
+  margin: 2px 0;
+}
+
+.github-identity p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.github-avatar {
+  height: 72px;
+  width: 72px;
+  flex: 0 0 72px;
+  border-radius: 50%;
+  background: #d7e6f0;
+  color: #184a6b;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 24px;
+  overflow: hidden;
+}
+
+.github-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stat-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.stat-pair>div {
+  background: #f4f6f8;
+  border-radius: 13px;
+  padding: 20px;
+}
+
+.stat-pair strong {
+  display: block;
+  font-size: 34px;
+  color: #0e2543;
+}
+
+.stat-pair small {
+  display: block;
+  color: #718096;
+}
+
+.github-profile h3,
+.github-activity h3 {
+  margin-top: 27px;
+}
+
+.language-row {
+  display: grid;
+  grid-template-columns: 95px 1fr 25px;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.language-track {
+  height: 10px;
+  background: #e7e9ec;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.language-track i {
+  display: block;
+  height: 100%;
+  background: #3c82b3;
+  border-radius: 20px;
+}
+
+.github-profile-link {
+  display: inline-block;
+  margin-top: 25px;
+  color: #216d9c;
+}
+
+.github-activity h2 {
+  margin: 0;
+}
+
+.github-activity .muted {
+  color: #788697;
+}
+
+.activity-heatmap {
+  display: grid;
+  grid-template-rows: repeat(7, 11px);
+  grid-auto-flow: column;
+  grid-auto-columns: 11px;
+  gap: 4px;
+  overflow-x: auto;
+  min-height: 115px;
+  margin: 25px 0;
+}
+
+.heat {
+  background: #e7e9ec;
+  border-radius: 2px;
+}
+
+.heat.low {
+  background: #a9da9c;
+}
+
+.heat.mid {
+  background: #67ba6a;
+}
+
+.heat.high {
+  background: #29944a;
+}
+
+.github-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  text-align: center;
+  border-bottom: 1px solid #e8edf1;
+  padding: 24px 0;
+}
+
+.github-metrics strong {
+  display: block;
+  font-size: 32px;
+}
+
+.github-metrics span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.repo-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid #eef1f3;
+  text-decoration: none;
+  color: #254b73;
+  gap: 8px;
+}
+
+.repo-row span {
+  font-size: 12px;
+  color: #7d8994;
+}
+
+/*==========================================================================
+   10. DARK THEME — Keep these overrides after light-theme rules.
+   Future changes: edit deliberately; later matching selectors may override it.
+   ==========================================================================*/
+
+:root[data-theme="dark"] {
+  --ink: #e9f1f6;
+  --surface: #172636;
+  --navy: #8ed9e9;
+  --muted: #b5c5d0;
+  --line: #425b68;
+}
+
+:root[data-theme="dark"] body {
+  background: #101c2a;
+  color: #e9f1f6;
+}
+
+:root[data-theme="dark"] .navbar,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .publication,
+:root[data-theme="dark"] .empty,
+:root[data-theme="dark"] .github-panel {
+  background: #1b2e40;
+  color: #e9f1f6;
+  border-color: #355067;
+}
+
+:root[data-theme="dark"] .nav-links a,
+:root[data-theme="dark"] .brand,
+:root[data-theme="dark"] .card h3,
+:root[data-theme="dark"] .publication h3,
+:root[data-theme="dark"] .section-title,
+:root[data-theme="dark"] .introduction h2,
+:root[data-theme="dark"] .schools h3 {
+  color: #e5f1f8;
+}
+
+:root[data-theme="dark"] .card-body p,
+:root[data-theme="dark"] .publication p,
+:root[data-theme="dark"] .introduction>p:last-child,
+:root[data-theme="dark"] .schools p {
+  color: #b6c6d1;
+}
+
+:root[data-theme="dark"] .card-foot,
+:root[data-theme="dark"] .stat-pair>div {
+  background: #243b50;
+  border-color: #3c566b;
+}
+
+:root[data-theme="dark"] .hero h1,
+:root[data-theme="dark"] .hero p {
+  color: #142b3d;
+}
+
+:root[data-theme="dark"] .github-page {
+  background: #101c2a;
+}
+
+:root[data-theme="dark"] .github-activity .muted,
+:root[data-theme="dark"] .github-identity p {
+  color: #bdcbd5;
+}
+
+:root[data-theme="dark"] .stat-pair strong,
+:root[data-theme="dark"] .github-metrics strong {
+  color: #e9f1f6;
+}
+
+:root[data-theme="dark"] .footer-icons a {
+  background: #c9d4dd;
+  color: #172635;
+}
+
+/*==========================================================================
+   11. BASE RESPONSIVE BREAKPOINTS — Tablet and mobile rules.
+   Future changes: edit deliberately; later matching selectors may override it.
+   ==========================================================================*/
+
+@media (max-width:1200px) {
+  .nav-wrap {
+    gap: 12px;
+  }
+
+  .nav-links {
+    gap: 9px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+}
+
+@media (max-width:900px) {
+  .nav-wrap {
+    justify-content: space-between;
+  }
+
+  .nav-links {
+    order: 4;
+  }
+
+  .github-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width:650px) {
+  .github-metrics {
+    gap: 6px;
+  }
+
+  .github-metrics strong {
+    font-size: 24px;
+  }
+
+  .total-counter {
+    font-size: 15px;
+  }
+
+  .total-counter strong {
+    font-size: 18px;
+  }
+}
+
+/* Version 3: centered desktop navigation and card pagination. */
+
+/*==========================================================================
+   12. PAGINATION AND CENTERED NAVIGATION — Later overrides remain in order.
+   Future changes: edit deliberately; later matching selectors may override it.
+   ==========================================================================*/
+
+[hidden] {
+  display: none !important;
+}
+
+.nav-wrap {
+  max-width: 1500px;
+  display: grid;
+  grid-template-columns: minmax(85px, 1fr) auto minmax(45px, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  flex: initial;
+  gap: clamp(8px, 1.05vw, 18px);
+  white-space: nowrap;
+}
+
+.theme-toggle {
+  justify-self: end;
+}
+
+/*==========================================================================
+   13. CARD PAGINATION — Arrows, dots, and page counter.
+   Future changes: edit deliberately; later matching selectors may override it.
+   ==========================================================================*/
+
+.pagination {
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin: 35px 0 0;
+}
+
+.pagination:empty {
+  display: none;
+}
+
+.pagination button {
+  border: 0;
+  cursor: pointer;
+}
+
+.page-arrow {
+  width: 49px;
+  height: 49px;
+  border-radius: 50%;
+  background: #53b0ca;
+  color: white;
+  font-size: 33px;
+  line-height: 1;
+}
+
+.page-arrow:disabled {
+  background: #dcdfe3;
+  color: white;
+  cursor: not-allowed;
+}
+
+.page-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #d9dde1;
+  transition: background .2s;
+}
+
+.page-dot.active {
+  background: #53b0ca;
+}
+
+.page-info {
+  flex-basis: 100%;
+  text-align: center;
+  margin: 2px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+:root[data-theme="dark"] .page-arrow:disabled {
+  background: #506070;
+}
+
+@media (max-width:1250px) {
+  .nav-wrap {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .nav-links {
+    justify-content: center;
+    flex: 1;
+    gap: 9px;
+    white-space: normal;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+}
+
+@media (max-width:900px) {
+  .nav-links {
+    order: 4;
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width:1080px) {
+  .nav-links {
+    gap: 10px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+}
+
+@media (max-width:900px) {
+  .menu-button {
+    display: block;
+  }
+
+  .nav-wrap {
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    display: none;
+    flex: 0 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-bottom: 12px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .grid.three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width:650px) {
+  .hero {
+    height: 445px;
+  }
+
+  .portrait {
+    width: 125px;
+    height: 125px;
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
+  .grid.two,
+  .grid.three {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    gap: 10px;
+    font-size: 24px;
+  }
+
+  .container {
+    padding: 0 18px;
+  }
+
+  .timeline {
+    margin-left: 12px;
+    padding-left: 25px;
+  }
+
+  .job {
+    padding: 22px;
+  }
+
+  .job:before {
+    left: -39px;
+  }
+}
+
+/* Circular profile photograph */
+
+/*==========================================================================
+   14. PROFILE PHOTO REFINEMENTS — Circular crop and image placement.
+   Future changes: edit deliberately; later matching selectors may override it.
+   ==========================================================================*/
+
+.portrait {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 15px;
+  padding: 0;
+  border: 7px solid rgba(255, 255, 255, 0.90);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Profile image */
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 50%;
+}
+
+/* Homepage background image */
+
+/*==========================================================================
+   15. CUSTOM BANNER IMAGE — Later repeated rules intentionally override earlier rules.
+   Future changes: edit deliberately; later matching selectors may override it.
+   ==========================================================================*/
+
+.banner-placeholder {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.80), rgba(255, 255, 255, 0.85)), url("../images/background/background pic.jpeg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Homepage background image */
+
+.banner-placeholder {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.65)), url("../images/background/background pic.jpeg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Remove additional placeholder overlay */
+
+.banner-placeholder::after {
+  display: none;
+}
+
+/* Keep text clearly visible */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-weight: 600;
+  color: #142B3D;
+}
+
+.hero .subtitle {
+  font-weight: 600;
+  color: #142B3D;
+}
+
+/* Keep profile information above the background */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Refined homepage typography */
+
+.hero h1 {
+  font-weight: 500;
+  color: #142B3D;
+  text-shadow: 0 2px 8px rgba(255, 255, 255, 0.45);
+}
+
+/* Academic position */
+
+.hero .subtitle {
+  font-weight: 600;
+  color: #142B3D;
+}
+
+/* University and laboratory information */
+
+.hero-content p {
+  text-shadow: 0 1px 5px rgba(255, 255, 255, 0.65);
+}
+
+/* Research button */
+
+.hero-btn {
+  background: #168BA8;
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 30px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+/* Button hover effect */
+
+.hero-btn:hover {
+  background: #116E86;
+  transform: translateY(-2px);
+}
+
+/*==========================================*
+   
+   *   EDUCATION IMAGE SIZE AND POSITION FIX*
+   
+   *==========================================*/
+
+/* Education image container */
+
+/*==========================================================================
+   16. EDUCATION PHOTOS — Fixed image frames and crop positions.
+   Future changes: edit deliberately; later matching selectors may override it.
+   ==========================================================================*/
+
+.education-media {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  min-height: 230px;
+  max-height: 230px;
+  overflow: hidden;
+  display: block;
+  background: #F4F7FA;
+}
+
+/* General education image settings */
+
+.education-media .education-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* NTPU graduation photograph */
+
+.education-media .education-image[src$="NTPU_CON.jpeg"] {
+  object-position: center 25%;
+}
+
+/* Hazara University graduation photograph */
+
+.education-media .education-image[src$="HU_CON1.jpeg"] {
+  object-position: center 20%;
+}
+
+/*==========================================*
+   
+   *   DIT EDUCATION IMAGE*
+   
+   *==========================================*/
+
+/* Keep the technology illustration centered */
+
+.education-media .education-image[src$="DIT_CON.png"] {
+  object-position: center center;
+}
+
+/*==========================================*
+   
+   *   EDUCATION CARD DESIGN*
+   
+   *==========================================*/
+
+.education-card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+/* Subtle image zoom on hover */
+
+.education-card:hover .education-image {
+  transform: scale(1.02);
+}
+
+/*==========================================*
+   
+   *   RESPONSIVE DESIGN*
+   
+   *==========================================*/
+
+@media (max-width: 768px) {
+  .education-media {
+    height: 200px;
+    min-height: 200px;
+    max-height: 200px;
+  }
+}
+
+/*==========================================================*
+   
+   *   ACADEMIC INSTITUTIONS — UNIVERSITY LOGOS*
+   
+   *   PURPOSE:*
+   
+   *   Display university logos consistently without cropping*
+   
+   *   or stretching the original images.*
+   
+   *   FUTURE UPDATES:*
+   
+   *   Adjust the logo dimensions if needed.*
+   
+   *   ==========================================================*/
+
+.school-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* University logo image */
+
+/*==========================================================================
+   17. ACADEMIC INSTITUTION LOGOS — Images fit within school-icon.
+   Future changes: edit deliberately; later matching selectors may override it.
+   ==========================================================================*/
+
+.school-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+/*==========================================================
+   GITHUB — ANNUAL CONTRIBUTION CALENDAR
+   ==========================================================*/
+
+.github-activity .activity-heatmap {
+  grid-template-rows: repeat(7, 11px);
+  grid-auto-columns: 11px;
+  grid-auto-flow: column;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 12px 0 20px;
+  margin: 20px 0;
+  min-height: 115px;
+}
+
+/* Contribution intensity */
+
+.github-activity .heat.level-0 {
+  background: #e7e9ec;
+}
+
+.github-activity .heat.level-1 {
+  background: #c6e8bf;
+}
+
+.github-activity .heat.level-2 {
+  background: #91d18a;
+}
+
+.github-activity .heat.level-3 {
+  background: #55ae62;
+}
+
+.github-activity .heat.level-4 {
+  background: #258447;
+}
+
+/* Empty cells align calendar weeks */
+
+.github-activity .heat-empty {
+  visibility: hidden;
+}
+
+/*==========================================================
+   CONTRIBUTION SUMMARY
+   ==========================================================*/
+
+.contribution-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  text-align: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.contribution-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.contribution-stat strong {
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.contribution-stat span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.contribution-note {
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted);
+  margin: 15px 0 25px;
+}
+
+/*==========================================================
+   RESPONSIVE CONTRIBUTION STATISTICS
+   ==========================================================*/
+
+@media (max-width: 650px) {
+  .contribution-summary {
+    gap: 8px;
+  }
+
+  .contribution-stat strong {
+    font-size: 24px;
+  }
+
+  .contribution-stat span {
+    font-size: 11px;
+  }
+}
+
+/*==========================================================
+   CONFERENCE IMAGE FIX
+   Display complete conference photographs without cropping.
+   ==========================================================*/
+
+.conference-media {
+  width: 100%;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f4f7fa;
+}
+
+.conference-media .conference-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  transform: none;
+}
+
+.card:hover .conference-media .conference-image {
+  transform: none;
+}
+
+/*==========================================================
+   CERTIFICATE IMAGE AND DOWNLOAD STYLING
+   ==========================================================*/
+
+.certificate-media {
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f7fa;
+}
+
+.certificate-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.certificate-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.certificate-credential {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.certificate-download {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 16px;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.certificate-download:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.certificate-notice {
+  display: block;
+  margin-top: 8px;
+  color: #b45309;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.certificate-notice[hidden] {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .certificate-media {
+    height: 200px;
+  }
+}
+
+/*==========================================================
+   CERTIFICATE IMAGE PREVIEW
+   ==========================================================*/
+
+.certificate-media {
+  width: 100%;
+  height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f4f7fa;
+}
+
+.certificate-media .certificate-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+/*==========================================================
+   CERTIFICATIONS & AWARDS
+   BOTTOM-CENTERED DOWNLOAD BUTTONS
+   
+   PURPOSE:
+   - Keep download buttons at the bottom of every card.
+   - Center buttons horizontally.
+   - Maintain equal card heights within each grid row.
+   - Preserve descriptions, tags, and credential IDs.
+   ==========================================================*/
+
+/*----------------------------------------------------------
+   01. CERTIFICATE CARD LAYOUT
+   ----------------------------------------------------------*/
+
+.certificate-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+/*----------------------------------------------------------
+   02. CERTIFICATE CONTENT
+   ----------------------------------------------------------*/
+
+.certificate-card .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/*----------------------------------------------------------
+   03. DOWNLOAD AREA
+   Push download controls to the bottom of the card body.
+   ----------------------------------------------------------*/
+
+.certificate-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 24px;
+  padding-bottom: 12px;
+  text-align: center;
+}
+
+/*----------------------------------------------------------
+   04. DOWNLOAD BUTTON
+   Same appearance for PDF links and buttons.
+   ----------------------------------------------------------*/
+
+.certificate-card .certificate-actions a.certificate-download,
+.certificate-card .certificate-actions a.certificate-download:link,
+.certificate-card .certificate-actions a.certificate-download:visited,
+.certificate-card .certificate-actions button.certificate-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 160px;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 18px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/*----------------------------------------------------------
+   05. HOVER EFFECT
+   ----------------------------------------------------------*/
+
+.certificate-card .certificate-actions a.certificate-download:hover,
+.certificate-card .certificate-actions button.certificate-download:hover {
+  background-color: #1d4ed8;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/*----------------------------------------------------------
+   06. MISSING PDF MESSAGE
+   ----------------------------------------------------------*/
+
+.certificate-card .certificate-notice {
+  display: block;
+  margin-top: 10px;
+  color: #b45309;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Hide message until the button is clicked */
+
+.certificate-card .certificate-notice[hidden] {
+  display: none;
+}
+
+/*----------------------------------------------------------
+   07. CARD FOOTER
+   Keep certificate dates at the bottom.
+   ----------------------------------------------------------*/
+
+.certificate-card .card-foot {
+  margin-top: auto;
+}
+
+/*----------------------------------------------------------
+   08. RESPONSIVE DESIGN
+   ----------------------------------------------------------*/
+
+@media (max-width: 768px) {
+  .certificate-actions {
+    padding-top: 20px;
+    padding-bottom: 10px;
+  }
+
+  .certificate-card .certificate-actions a.certificate-download,
+  .certificate-card .certificate-actions button.certificate-download {
+    min-width: 150px;
+    font-size: 12px;
+  }
+}
+
+/*==========================================================
+   CONFERENCE PRESENTATION CARDS
+   Consistent images, tags, and bottom-centered buttons
+   ==========================================================*/
+
+/* Main conference card */
+
+.conference-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+/* Main content */
+
+.conference-card .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/*----------------------------------------------------------
+   PRESENTATION PREVIEW IMAGE
+   ----------------------------------------------------------*/
+
+.conference-card .conference-media {
+  width: 100%;
+  height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f4f7fa;
+}
+
+.conference-card .conference-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/*----------------------------------------------------------
+   PRESENTATION STATUS TAGS
+   ----------------------------------------------------------*/
+
+.conference-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.conference-award-tag {
+  background-color: #fff3cd;
+  color: #92400e;
+}
+
+/*----------------------------------------------------------
+   DOCUMENT BUTTON CONTAINER
+   ----------------------------------------------------------*/
+
+.conference-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 24px;
+  padding-bottom: 12px;
+  text-align: center;
+}
+
+/*----------------------------------------------------------
+   PRESENTATION DOCUMENT BUTTON
+   ----------------------------------------------------------*/
+
+.conference-card .conference-document-button,
+.conference-card a.conference-document-button:link,
+.conference-card a.conference-document-button:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 190px;
+  min-height: 44px;
+  padding: 10px 16px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Hover effect */
+
+.conference-card .conference-document-button:hover {
+  background-color: #1d4ed8;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/*----------------------------------------------------------
+   MISSING DOCUMENT MESSAGE
+   ----------------------------------------------------------*/
+
+.conference-notice {
+  display: block;
+  margin-top: 10px;
+  color: #b45309;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.conference-notice[hidden] {
+  display: none;
+}
+
+/*----------------------------------------------------------
+   CONFERENCE FOOTER
+   ----------------------------------------------------------*/
+
+.conference-card .card-foot {
+  margin-top: auto;
+}
+
+/*----------------------------------------------------------
+   MOBILE RESPONSIVENESS
+   ----------------------------------------------------------*/
+
+@media (max-width: 768px) {
+  .conference-card .conference-media {
+    height: 200px;
+  }
+
+  .conference-card .conference-document-button {
+    min-width: 170px;
+    font-size: 12px;
+  }
+}
+
+/*==========================================================
+   CONFERENCE BUTTON — POSITION AND WIDTH ADJUSTMENT
+   
+   PURPOSE:
+   - Move buttons slightly downward.
+   - Make buttons wider.
+   - Maintain consistent alignment.
+   - Keep a small gap above the date footer.
+   ==========================================================*/
+
+/* 01. Move the button area closer to the footer */
+
+.conference-card .conference-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 76px;
+  min-height: 76px;
+  flex: 0 0 76px;
+  margin-top: auto;
+  padding: 12px 10px 0;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* 02. Make the button wider and slightly rounded */
+
+.conference-card .conference-actions .conference-document-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  height: 48px;
+  min-height: 48px;
+  margin: 0;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* 03. Keep link text white */
+
+.conference-card .conference-actions a.conference-document-button:link,
+.conference-card .conference-actions a.conference-document-button:visited {
+  color: #ffffff;
+}
+
+/* 04. Hover effect */
+
+.conference-card .conference-actions .conference-document-button:hover {
+  background-color: #1d4ed8;
+  color: #ffffff;
+}
+
+/* 05. Missing PDF message */
+
+.conference-card .conference-notice {
+  display: block;
+  margin-top: 6px;
+  color: #f59e0b;
+  font-size: 11px;
+  text-align: center;
+}
+
+.conference-card .conference-notice[hidden] {
+  display: none;
+}
+
+/* 06. Mobile responsiveness */
+
+@media (max-width: 768px) {
+  .conference-card .conference-actions {
+    height: 76px;
+    min-height: 76px;
+    flex-basis: 76px;
+  }
+
+  .conference-card .conference-actions .conference-document-button {
+    width: 100%;
+    font-size: 12px;
+  }
+}
+
+/*==========================================================
+   RESEARCH PROJECT CARDS
+   
+   PURPOSE:
+   - Display research preview images.
+   - Maintain consistent card heights.
+   - Position presentation buttons at the bottom.
+   - Center buttons horizontally.
+   - Match the conference button design.
+   ==========================================================*/
+
+/*----------------------------------------------------------
+   01. RESEARCH CARD LAYOUT
+   ----------------------------------------------------------*/
+
+.research-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+/*----------------------------------------------------------
+   02. RESEARCH CARD CONTENT
+   ----------------------------------------------------------*/
+
+.research-card .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/*----------------------------------------------------------
+   03. RESEARCH IMAGE CONTAINER
+   ----------------------------------------------------------*/
+
+.research-card .research-media {
+  width: 100%;
+  height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f4f7fa;
+}
+
+/*----------------------------------------------------------
+   04. RESEARCH IMAGE
+   Display full image without cropping.
+   ----------------------------------------------------------*/
+
+.research-card .research-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/*----------------------------------------------------------
+   05. PRESENTATION BUTTON CONTAINER
+   ----------------------------------------------------------*/
+
+.research-card .research-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 90px;
+  min-height: 90px;
+  flex: 0 0 90px;
+  margin-top: auto;
+  padding: 18px 10px 0;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/*----------------------------------------------------------
+   06. PRESENTATION BUTTON
+   ----------------------------------------------------------*/
+
+.research-card .research-actions .research-document-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+  height: 48px;
+  padding: 10px 14px;
+  margin: 0;
+  box-sizing: border-box;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/*----------------------------------------------------------
+   07. LINK COLORS
+   ----------------------------------------------------------*/
+
+.research-card .research-actions a.research-document-button:link,
+.research-card .research-actions a.research-document-button:visited {
+  color: #ffffff;
+}
+
+/*----------------------------------------------------------
+   08. HOVER EFFECT
+   ----------------------------------------------------------*/
+
+.research-card .research-actions .research-document-button:hover {
+  background-color: #1d4ed8;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/*----------------------------------------------------------
+   09. MISSING PRESENTATION MESSAGE
+   ----------------------------------------------------------*/
+
+.research-card .research-notice {
+  display: block;
+  margin-top: 8px;
+  color: #f59e0b;
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.research-card .research-notice[hidden] {
+  display: none;
+}
+
+/*----------------------------------------------------------
+   10. RESPONSIVE DESIGN
+   ----------------------------------------------------------*/
+
+@media (max-width: 768px) {
+  .research-card .research-media {
+    height: 200px;
+  }
+
+  .research-card .research-actions {
+    height: 90px;
+    min-height: 90px;
+    flex-basis: 90px;
+  }
+
+  .research-card .research-actions .research-document-button {
+    width: 100%;
+    font-size: 12px;
+  }
+}
+
+/*==========================================================
+   RESEARCH PROJECT KEYWORD BADGES
+   
+   PURPOSE:
+   - Display keywords as small rounded boxes.
+   - Arrange keywords horizontally.
+   - Automatically wrap keywords onto the next line.
+   - Maintain consistent spacing.
+   ==========================================================*/
+
+/* 01. Research keyword container */
+
+.research-card .tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: 8px;
+  margin-top: 15px;
+  margin-bottom: 12px;
+}
+
+/* 02. Individual research keyword */
+
+.research-card .tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  background-color: #e5f3f8;
+  color: #087b9a;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* 03. Dark theme */
+
+[data-theme="dark"] .research-card .tag {
+  background-color: #dff1f7;
+  color: #087b9a;
+}
+
+/* 04. Mobile responsiveness */
+
+@media (max-width: 768px) {
+  .research-card .tags {
+    gap: 6px;
+  }
+
+  .research-card .tag {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+}
+
+/*==========================================================
+   EDUCATION IMAGES — MATCH HOMEPAGE BACKGROUND
+   
+   PURPOSE:
+   - Keep photographs full-width.
+   - Remove the previous strong blur.
+   - Apply the same soft white overlay as the homepage.
+   - Preserve image dimensions and card layout.
+   ==========================================================*/
+
+/* 01. Education image container */
+
+.education-media {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  min-height: 230px;
+  max-height: 230px;
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent;
+}
+
+/* 02. Keep photographs filling the entire container */
+
+.education-media .education-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+
+  /* Remove previous image blur */
+
+  filter: none;
+  transform: none;
+  z-index: 1;
+}
+
+/* 03. Soft white overlay — similar to homepage */
+
+.education-media::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.65));
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* 04. Remove previous blurred background layer */
+
+.education-media::before {
+  display: none !important;
+}
+
+/* 05. Mobile responsiveness */
+
+@media (max-width: 768px) {
+  .education-media {
+    height: 210px;
+    min-height: 210px;
+    max-height: 210px;
+  }
+}
+
+/*==========================================================
+   RESEARCH PROJECTS — COMPACT ACADEMIC CARD DESIGN
+   
+   PURPOSE:
+   Improve the Research Projects section while preserving
+   the existing website layout and pagination.
+   
+   FEATURES:
+   01. Consistent research card dimensions
+   02. Professional presentation image previews
+   03. Compact title and description spacing
+   04. Hidden technical keyword badges
+   05. Bottom-aligned presentation request buttons
+   06. Interactive thank-you messages
+   07. Light and dark theme compatibility
+   08. Responsive mobile design
+   
+   IMPORTANT:
+   This CSS applies only to Research Projects.
+   It does not modify Publications, Conferences,
+   Education, Awards, or Certifications.
+   ==========================================================*/
+
+/*==========================================================
+   01. RESEARCH PROJECT CARD CONTAINER
+   ==========================================================*/
+
+.research-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/*==========================================================
+   02. RESEARCH IMAGE CONTAINER
+   ==========================================================*/
+
+.research-card .research-media {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--card-bg, transparent);
+}
+
+/*==========================================================
+   03. RESEARCH PRESENTATION PREVIEW IMAGE
+   ==========================================================*/
+
+.research-card .research-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border: none;
+}
+
+/*==========================================================
+   04. RESEARCH CARD BODY
+   ==========================================================*/
+
+.research-card .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: 18px;
+  gap: 8px;
+}
+
+/*==========================================================
+   05. RESEARCH PROJECT TITLE
+   ==========================================================*/
+
+.research-card .card-body h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/*==========================================================
+   06. RESEARCH PROJECT DESCRIPTION
+   ==========================================================*/
+
+.research-card .card-body>p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+/*==========================================================
+   07. HIDE RESEARCH KEYWORDS ONLY
+   ==========================================================*/
+
+.research-card .tag,
+.research-card .tags,
+.research-card .research-tags {
+  display: none !important;
+}
+
+/*==========================================================
+   08. RESEARCH REQUEST ACTIONS
+   ==========================================================*/
+
+.research-card .research-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 18px;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+/*==========================================================
+   09. REQUEST PRESENTATION BUTTON
+   ==========================================================*/
+
+.research-card .research-document-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 9px;
+  background: #2563eb;
+  color: #ffffff !important;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/*==========================================================
+   10. BUTTON HOVER AND KEYBOARD FOCUS
+   ==========================================================*/
+
+.research-card .research-document-button:hover {
+  background: #1d4ed8;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+.research-card .research-document-button:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+/*==========================================================
+   11. THANK-YOU MESSAGE CONTAINER
+   ==========================================================*/
+
+.research-card .document-request-message {
+  display: block;
+  width: 100%;
+  padding: 13px 14px;
+  box-sizing: border-box;
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  border-radius: 9px;
+  background: rgba(20, 184, 166, 0.07);
+  color: inherit;
+  text-align: left;
+}
+
+/*==========================================================
+   12. KEEP THANK-YOU MESSAGE HIDDEN UNTIL CLICK
+   ==========================================================*/
+
+.research-card .document-request-message[hidden] {
+  display: none !important;
+}
+
+/*==========================================================
+   13. THANK-YOU MESSAGE TITLE
+   ==========================================================*/
+
+.research-card .document-request-message strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #0d9488;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/*==========================================================
+   14. THANK-YOU MESSAGE DESCRIPTION
+   ==========================================================*/
+
+.research-card .document-request-message p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: inherit;
+}
+
+/*==========================================================
+   15. DARK THEME SUPPORT
+   ==========================================================*/
+
+@media (prefers-color-scheme: dark) {
+  .research-card .document-request-message {
+    background: rgba(45, 212, 191, 0.09);
+    border-color: rgba(45, 212, 191, 0.3);
+  }
+
+  .research-card .document-request-message strong {
+    color: #5eead4;
+  }
+}
+
+/*==========================================================
+   16. MOBILE RESPONSIVENESS
+   ==========================================================*/
+
+@media (max-width: 768px) {
+  .research-card .research-media {
+    height: 190px;
+    min-height: 190px;
+  }
+
+  .research-card .card-body {
+    padding: 15px;
+  }
+
+  .research-card .card-body h3 {
+    font-size: 15px;
+  }
+
+  .research-card .card-body>p {
+    font-size: 12px;
+  }
+
+  .research-card .research-document-button {
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  .research-card .document-request-message {
+    padding: 12px;
+  }
+}
+
+/*==========================================================
+   17. REDUCED MOTION ACCESSIBILITY
+   ==========================================================*/
+
+@media (prefers-reduced-motion: reduce) {
+  .research-card .research-document-button {
+    transition: none;
+  }
+
+  .research-card .research-document-button:hover {
+    transform: none;
+  }
+}
+
+/*==========================================================
+   RESEARCH PROJECTS — TITLE-ONLY COMPACT CARDS
+   
+   PURPOSE:
+   - Show only the research image and official title.
+   - Keep Request Presentation buttons at the bottom.
+   - Prevent buttons from overlapping titles.
+   - Maintain consistent card heights.
+   ==========================================================*/
+
+.research-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.research-card .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 12px;
+}
+
+/* Full title remains visible */
+
+.research-card .card-body h3 {
+  position: static;
+  margin: 0;
+  padding: 0;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Allow buttons to follow long titles */
+
+.research-card .research-actions {
+  position: static;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  height: auto;
+  min-height: 0;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+/* Preserve the normal document flow */
+
+.research-card .research-document-button {
+  position: static;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+/* Thank-you message appears below the button */
+
+.research-card .document-request-message {
+  position: static;
+  height: auto;
+  margin-top: 4px;
+}
+
+.research-card .document-request-message[hidden] {
+  display: none !important;
+}
+
+/*==========================================================
+   RESEARCH CARDS — FIX BUTTON AND TITLE OVERLAP
+   ==========================================================*/
+
+/* Ensure each card uses normal vertical layout */
+
+.research-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Title and button must occupy separate rows */
+
+.research-card .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  gap: 12px;
+}
+
+/* Allow long academic titles to wrap naturally */
+
+.research-card .card-body>h3 {
+  position: static !important;
+  margin: 0;
+  height: auto !important;
+  min-height: 0;
+  max-height: none !important;
+  overflow: visible !important;
+  line-height: 1.5;
+}
+
+/* Keep request button below the title */
+
+.research-card .research-actions {
+  position: static !important;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  height: auto !important;
+  min-height: 0 !important;
+  margin-top: auto;
+  padding-top: 12px;
+  gap: 10px;
+}
+
+/* Prevent button from floating over title */
+
+.research-card .research-document-button {
+  position: static !important;
+  display: flex;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* Compact thank-you message */
+
+.research-card .document-request-message {
+  position: static !important;
+  height: auto;
+  margin: 0;
+  padding: 10px 12px;
+}
+
+.research-card .document-request-message[hidden] {
+  display: none !important;
+}
+
+.research-card .document-request-message strong {
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+.research-card .document-request-message p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/*==========================================================
+   CONFERENCES — COMPACT ACADEMIC CARD DESIGN
+   
+   PURPOSE:
+   Match the Research Projects section.
+   
+   FEATURES:
+   - Consistent preview image height
+   - Full conference titles
+   - Compact date display
+   - Bottom-aligned request buttons
+   - No overlapping content
+   - Short thank-you messages
+   ==========================================================*/
+
+/* 01. Conference card */
+
+.conference-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* 02. Conference preview */
+
+.conference-card .conference-media {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 03. Conference photograph */
+
+.conference-card .conference-image {
+  position: static !important;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 04. Conference information */
+
+.conference-card .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  height: auto !important;
+  min-height: 0;
+  padding: 18px;
+  gap: 10px;
+}
+
+/* 05. Full conference title */
+
+.conference-card .card-body>h3 {
+  position: static !important;
+  margin: 0;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* 06. Conference date */
+
+.conference-card .conference-date {
+  position: static !important;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted, #718096);
+}
+
+/* 07. Hide old conference badges */
+
+.conference-card .tag,
+.conference-card .tags,
+.conference-card .badge,
+.conference-card .conference-status,
+.conference-card .conference-type,
+.conference-card .conference-award {
+  display: none !important;
+}
+
+/* 08. Request button area */
+
+.conference-card .conference-actions {
+  position: static !important;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex-shrink: 0;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  margin-top: auto;
+  padding-top: 12px;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+/* 09. Request button */
+
+.conference-card .conference-document-button {
+  position: static !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 9px;
+  background: #2563eb;
+  color: #ffffff !important;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* 10. Button hover */
+
+.conference-card .conference-document-button:hover {
+  background: #1d4ed8;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* 11. Keyboard focus */
+
+.conference-card .conference-document-button:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+/* 12. Compact thank-you message */
+
+.conference-card .document-request-message {
+  position: static !important;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  border-radius: 9px;
+  background: rgba(20, 184, 166, 0.07);
+  color: inherit;
+  text-align: left;
+}
+
+/* 13. Hide message until clicked */
+
+.conference-card .document-request-message[hidden] {
+  display: none !important;
+}
+
+/* 14. Thank-you heading */
+
+.conference-card .document-request-message strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #0d9488;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* 15. Thank-you description */
+
+.conference-card .document-request-message p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* 16. Mobile display */
+
+@media (max-width: 768px) {
+  .conference-card .conference-media {
+    height: 190px;
+    min-height: 190px;
+  }
+
+  .conference-card .card-body {
+    padding: 15px;
+  }
+
+  .conference-card .card-body>h3 {
+    font-size: 14px;
+  }
+
+  .conference-card .conference-document-button {
+    min-height: 44px;
+    font-size: 12px;
+  }
+}
+
+/* 17. Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .conference-card .conference-document-button {
+    transition: none;
+  }
+
+  .conference-card .conference-document-button:hover {
+    transform: none;
+  }
+}
+
+/*==========================================================
+   CONFERENCES — FIX THANK-YOU MESSAGE CLIPPING
+   ==========================================================*/
+
+/* Allow cards to expand when a thank-you message appears */
+
+.conference-card {
+  height: auto !important;
+  min-height: 100%;
+  overflow: visible !important;
+}
+
+/* Keep content in normal document flow */
+
+.conference-card .card-body {
+  position: relative;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Keep request area below conference information */
+
+.conference-card .conference-actions {
+  position: static !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Ensure the complete thank-you message is visible */
+
+.conference-card .document-request-message {
+  position: static !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Respect the hidden attribute */
+
+.conference-card .document-request-message[hidden] {
+  display: none !important;
+}
+
+/*==========================================================
+   CONFERENCES — THANK-YOU MESSAGE INSIDE CARD
+   
+   PURPOSE:
+   - Replace the request button with the thank-you message.
+   - Keep the message inside the card.
+   - Prevent overlap with pagination.
+   ==========================================================*/
+
+/* Keep request area in its normal position */
+
+.conference-card .conference-actions {
+  position: static !important;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto !important;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+/* Hide the button after it is clicked */
+
+.conference-card .conference-document-button[hidden] {
+  display: none !important;
+}
+
+/* Compact thank-you message */
+
+.conference-card .document-request-message {
+  position: static !important;
+  width: 100%;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* Respect hidden state */
+
+.conference-card .document-request-message[hidden] {
+  display: none !important;
+}
+
+/* Thank-you heading */
+
+.conference-card .document-request-message strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 12px;
+}
+
+/* Message text */
+
+.conference-card .document-request-message p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/*==========================================================
+   CONFERENCES — SHOW COMPLETE PRESENTATION IMAGES
+   
+   PURPOSE:
+   - Display the entire presentation slide or poster.
+   - Prevent cropping of authors' photographs.
+   - Keep consistent image dimensions.
+   - Preserve the existing card design.
+   ==========================================================*/
+
+/* 01. Conference image container */
+
+.conference-card .conference-media {
+  position: relative !important;
+  width: 100%;
+  height: 210px;
+  min-height: 210px;
+  max-height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f5f8fa;
+}
+
+/* 02. Show complete presentation image */
+
+.conference-card .conference-image {
+  position: static !important;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center !important;
+  transform: none !important;
+  filter: none !important;
+  max-width: 100%;
+}
+
+/* 03. Mobile responsiveness */
+
+@media (max-width: 768px) {
+  .conference-card .conference-media {
+    height: 190px;
+    min-height: 190px;
+    max-height: 190px;
+  }
+}
+
+/*==========================================================
+   AWARDS & CERTIFICATIONS — COMPACT CARD DESIGN
+   
+   PURPOSE:
+   Match the Research Projects and Conferences sections.
+   
+   FEATURES:
+   - Complete preview images without cropping
+   - Readable titles and institutions
+   - No descriptions or keyword tags
+   - Bottom-aligned request buttons
+   - Short thank-you confirmation inside the card
+   - Responsive layout
+   ==========================================================*/
+
+/* 01. Certificate card container */
+
+.certificate-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* 02. Certificate image container */
+
+.certificate-card .certificate-media {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--card-bg, #f5f8fa);
+}
+
+/* 03. Display complete certificate image */
+
+.certificate-card .certificate-image {
+  position: static !important;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* 04. Certificate information */
+
+.certificate-card .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  height: auto !important;
+  min-height: 0;
+  padding: 18px;
+  gap: 10px;
+}
+
+/* 05. Certificate title */
+
+.certificate-card .card-body>h3 {
+  position: static !important;
+  margin: 0;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* 06. Issuing institution */
+
+.certificate-card .certificate-institution {
+  position: static !important;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted, #718096);
+}
+
+/* 07. Hide keyword tags */
+
+.certificate-card .certificate-tags,
+.certificate-card .tags,
+.certificate-card .tag {
+  display: none !important;
+}
+
+/* 08. Request actions */
+
+.certificate-card .certificate-actions {
+  position: static !important;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  margin-top: auto;
+  padding-top: 12px;
+  gap: 0;
+  box-sizing: border-box;
+}
+
+/* 09. Request Certificate / Award button */
+
+.certificate-card .certificate-download {
+  position: static !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 9px;
+  background: #2563eb;
+  color: #ffffff !important;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* 10. Request button hover */
+
+.certificate-card .certificate-download:hover {
+  background: #1d4ed8;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* 11. Hide button after clicking */
+
+.certificate-card .certificate-download[hidden] {
+  display: none !important;
+}
+
+/* 12. Thank-you message */
+
+.certificate-card .document-request-message {
+  position: static !important;
+  display: block;
+  width: 100%;
+  height: auto !important;
+  margin: 0;
+  padding: 9px 12px;
+  box-sizing: border-box;
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  border-radius: 9px;
+  background: rgba(20, 184, 166, 0.07);
+  color: inherit;
+  text-align: left;
+}
+
+/* 13. Hide message until clicked */
+
+.certificate-card .document-request-message[hidden] {
+  display: none !important;
+}
+
+/* 14. Thank-you title */
+
+.certificate-card .document-request-message strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #0d9488;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* 15. Thank-you description */
+
+.certificate-card .document-request-message p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* 16. Certificate date */
+
+.certificate-card .card-foot {
+  margin-top: auto;
+}
+
+/* 17. Mobile responsiveness */
+
+@media (max-width: 768px) {
+  .certificate-card .certificate-media {
+    height: 190px;
+    min-height: 190px;
+  }
+
+  .certificate-card .card-body {
+    padding: 15px;
+  }
+
+  .certificate-card .card-body>h3 {
+    font-size: 14px;
+  }
+
+  .certificate-card .certificate-download {
+    min-height: 44px;
+    font-size: 12px;
+  }
+}
+
+/* 18. Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .certificate-card .certificate-download {
+    transition: none;
+  }
+
+  .certificate-card .certificate-download:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================
+   FLOATING CV — PROFESSIONAL CIRCULAR DESIGN
+   ========================================================== */
+
+.floating-cv {
+  position: fixed;
+  right: 24px;
+  bottom: 28px;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  padding: 0;
+
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  background: linear-gradient(145deg, #2563eb, #1747b8);
+  color: #ffffff !important;
+  text-decoration: none;
+
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.28);
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Central CV document symbol */
+.floating-cv>svg {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+}
+
+/* Tooltip appears on the left */
+.floating-cv-tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+
+  transform: translate(5px, -50%);
+  white-space: nowrap;
+
+  padding: 9px 13px;
+  border-radius: 8px;
+
+  background: #123b5d;
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Show tooltip on hover or keyboard focus */
+.floating-cv:hover .floating-cv-tooltip,
+.floating-cv:focus-visible .floating-cv-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+}
+
+/* Subtle hover effect */
+.floating-cv:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 25px rgba(37, 99, 235, 0.38);
+}
+
+.floating-cv:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 4px;
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+  .floating-cv {
+    right: 15px;
+    bottom: 18px;
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+  }
+
+  .floating-cv-tooltip {
+    font-size: 11px;
+    max-width: calc(100vw - 95px);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  .floating-cv,
+  .floating-cv-tooltip {
+    transition: none;
+  }
+}
+
+/* ==========================================================
+   FLOATING CV — PROFESSIONAL REQUEST NOTIFICATION
+   ========================================================== */
+
+.floating-cv-notification {
+  position: fixed;
+
+  right: 24px;
+  bottom: 100px;
+
+  z-index: 1001;
+
+  width: 290px;
+  max-width: calc(100vw - 40px);
+
+  padding: 14px 16px;
+
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  border-radius: 12px;
+
+  background: #ffffff;
+  color: #263746;
+
+  box-shadow:
+    0 10px 35px rgba(15, 23, 42, 0.16);
+
+  text-align: left;
+}
+
+/* Respect JavaScript hidden state */
+.floating-cv-notification[hidden] {
+  display: none !important;
+}
+
+/* Notification heading */
+.floating-cv-notification strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  color: #0d9488;
+}
+
+/* Notification message */
+.floating-cv-notification p {
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Dark theme */
+:root[data-theme="dark"] .floating-cv-notification {
+  background: #1b2e40;
+  color: #e9f1f6;
+
+  border-color: rgba(45, 212, 191, 0.35);
+}
+
+:root[data-theme="dark"] .floating-cv-notification strong {
+  color: #5eead4;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+
+  .floating-cv-notification {
+    right: 14px;
+    bottom: 82px;
+
+    width: 270px;
+    padding: 12px 14px;
+  }
+
+}
+
+/* ==========================================================
+   FLOATING ACADEMIC AI ASSISTANT
+   ==========================================================
+
+   PURPOSE:
+   Provide a compact, friendly, and accessible floating
+   AI Assistant interface for the academic portfolio.
+
+   FEATURES:
+   01. Circular floating robot button
+   02. Friendly SVG robot icon
+   03. Professional hover tooltip
+   04. Compact Coming Soon panel
+   05. Minimal white-and-mint design
+   06. Accessible close button
+   07. Light and dark theme compatibility
+   08. Responsive mobile layout
+   09. Reduced-motion accessibility
+
+   IMPORTANT:
+   - Existing HTML classes and IDs are preserved.
+   - Existing JavaScript functionality is unchanged.
+   - No external image assets are required.
+   - Future chatbot integration remains supported.
+
+   ========================================================== */
+
+
+/* ==========================================================
+   01. FLOATING WIDGET CONTAINER
+   ========================================================== */
+
+.floating-ai-widget {
+  position: fixed;
+
+  left: 24px;
+  bottom: 28px;
+
+  z-index: 1000;
+}
+
+
+/* ==========================================================
+   02. CIRCULAR CHATBOT BUTTON
+   ========================================================== */
+
+.floating-ai-button {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+
+  background: linear-gradient(145deg,
+      #2563eb,
+      #1747b8);
+
+  color: #ffffff;
+
+  box-shadow:
+    0 6px 20px rgba(37, 99, 235, 0.28);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+/* ==========================================================
+   03. FRIENDLY ROBOT SVG ICON
+   ========================================================== */
+
+.floating-ai-button .floating-ai-icon {
+  display: block;
+
+  width: 39px;
+  height: 39px;
+
+  flex-shrink: 0;
+
+  color: #ffffff;
+
+  filter: none;
+  transform: none;
+
+  pointer-events: none;
+
+  transition:
+    transform 0.2s ease;
+}
+
+
+/* ==========================================================
+   04. BUTTON HOVER INTERACTION
+   ========================================================== */
+
+.floating-ai-button:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 9px 25px rgba(37, 99, 235, 0.38);
+}
+
+.floating-ai-button:hover .floating-ai-icon {
+  transform: scale(1.08);
+}
+
+
+/* ==========================================================
+   05. KEYBOARD ACCESSIBILITY
+   ========================================================== */
+
+.floating-ai-button:focus-visible,
+.floating-ai-close:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   06. CUSTOM HOVER TOOLTIP
+   ========================================================== */
+
+.floating-ai-tooltip {
+  position: absolute;
+
+  left: calc(100% + 12px);
+  top: 50%;
+
+  transform: translate(-5px, -50%);
+
+  padding: 9px 13px;
+
+  border-radius: 8px;
+
+  background: #123b5d;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+/* Show tooltip on hover or keyboard focus */
+
+.floating-ai-button:hover .floating-ai-tooltip,
+.floating-ai-button:focus-visible .floating-ai-tooltip {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translate(0, -50%);
+}
+
+
+/* ==========================================================
+   07. COMING SOON PANEL
+   ========================================================== */
+
+.floating-ai-panel {
+  position: absolute;
+
+  left: 0;
+  bottom: calc(100% + 14px);
+
+  width: 320px;
+  max-width: calc(100vw - 36px);
+
+  border: 1px solid #e1eae7;
+  border-radius: 18px;
+
+  background: #ffffff;
+  color: #263746;
+
+  box-shadow:
+    0 12px 32px rgba(24, 60, 58, 0.12);
+
+  overflow: hidden;
+}
+
+
+/* Respect the HTML hidden attribute */
+
+.floating-ai-panel[hidden] {
+  display: none !important;
+}
+
+
+/* ==========================================================
+   08. PANEL HEADER — MINIMAL WHITE & MINT
+   ========================================================== */
+
+.floating-ai-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 16px 18px;
+
+  background: #ffffff;
+  color: #153f3c;
+
+  border-bottom: 2px solid #ccebe2;
+}
+
+
+/* ==========================================================
+   09. PANEL TITLE
+   ========================================================== */
+
+.floating-ai-panel-title {
+  color: #153f3c;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  letter-spacing: 0.01em;
+}
+
+
+/* ==========================================================
+   10. PANEL CLOSE BUTTON
+   ========================================================== */
+
+.floating-ai-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #f1f5f4;
+  color: #596e6b;
+
+  font-size: 21px;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+
+/* Close button hover */
+
+.floating-ai-close:hover {
+  background: #dff3ec;
+  color: #087f72;
+}
+
+
+/* ==========================================================
+   11. PANEL CONTENT
+   ========================================================== */
+
+.floating-ai-panel-body {
+  padding: 20px 18px;
+}
+
+
+/* ==========================================================
+   12. COMING SOON HEADING
+   ========================================================== */
+
+.floating-ai-coming-soon {
+  margin-bottom: 12px;
+
+  color: #087f72;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+
+/* ==========================================================
+   13. PANEL DESCRIPTION
+   ========================================================== */
+
+.floating-ai-panel-body p {
+  margin: 0 0 12px;
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+
+/* ==========================================================
+   14. PANEL CLOSING NOTE
+   ========================================================== */
+
+.floating-ai-panel-body .floating-ai-note {
+  margin-bottom: 0;
+
+  color: #64748b;
+}
+
+
+/* ==========================================================
+   15. DARK THEME
+   ========================================================== */
+
+:root[data-theme="dark"] .floating-ai-panel {
+  background: #192a2a;
+  color: #e9f1f6;
+
+  border-color: #344b48;
+}
+
+
+/* Dark theme header */
+
+:root[data-theme="dark"] .floating-ai-panel-header {
+  background: #192a2a;
+  border-bottom-color: #356b60;
+}
+
+
+/* Dark theme title */
+
+:root[data-theme="dark"] .floating-ai-panel-title {
+  color: #edf7f3;
+}
+
+
+/* Dark theme close button */
+
+:root[data-theme="dark"] .floating-ai-close {
+  background: #2a403d;
+  color: #d5e7e1;
+}
+
+
+/* Dark theme close button hover */
+
+:root[data-theme="dark"] .floating-ai-close:hover {
+  background: #345e55;
+  color: #ffffff;
+}
+
+
+/* Dark theme Coming Soon heading */
+
+:root[data-theme="dark"] .floating-ai-coming-soon {
+  color: #6ee7c3;
+}
+
+
+/* Dark theme closing note */
+
+:root[data-theme="dark"] .floating-ai-note {
+  color: #b6c6d1;
+}
+
+
+/* ==========================================================
+   16. MOBILE RESPONSIVENESS
+   ========================================================== */
+
+@media (max-width: 650px) {
+
+  /* Floating widget position */
+
+  .floating-ai-widget {
+    left: 15px;
+    bottom: 18px;
+  }
+
+
+  /* Circular chatbot button */
+
+  .floating-ai-button {
+    width: 52px;
+    height: 52px;
+  }
+
+
+  /* Robot SVG icon */
+
+  .floating-ai-button .floating-ai-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+
+  /* Coming Soon panel */
+
+  .floating-ai-panel {
+    width: 290px;
+  }
+
+}
+
+
+/* ==========================================================
+   17. REDUCED MOTION ACCESSIBILITY
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  /* Disable button animation */
+
+  .floating-ai-button {
+    transition: none;
+  }
+
+
+  /* Disable tooltip animation */
+
+  .floating-ai-tooltip {
+    transition: none;
+  }
+
+
+  /* Disable robot icon animation */
+
+  .floating-ai-button .floating-ai-icon {
+    transition: none;
+  }
+
+
+  /* Disable button movement */
+
+  .floating-ai-button:hover {
+    transform: none;
+  }
+
+}
+
+/* ==========================================================
+   ACADEMIC AI ASSISTANT — PROFESSIONAL HEADER ICON
+
+   PURPOSE:
+   - Display a teal brain-circuit icon.
+   - Match the existing white-and-mint theme.
+   - Preserve alignment and responsiveness.
+   ========================================================== */
+
+/* Align the icon and heading */
+.floating-ai-panel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  min-width: 0;
+
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Monochrome brain-circuit icon */
+.floating-ai-title-icon {
+  display: block;
+
+  width: 20px;
+  height: 20px;
+
+  flex-shrink: 0;
+
+  color: #087f72;
+}
+
+/* Dark theme */
+:root[data-theme="dark"] .floating-ai-title-icon {
+  color: #6ee7c3;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .floating-ai-panel-title {
+    font-size: 13px;
+    gap: 7px;
+  }
+
+  .floating-ai-title-icon {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+
+/* ==========================================================
+   NURA AI — HEADER BRANDING
+   ========================================================== */
+
+.floating-ai-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.floating-ai-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.floating-ai-header-text .floating-ai-panel-title {
+  display: block;
+  color: #153f3c;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.floating-ai-header-subtitle {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.floating-ai-header-brand .floating-ai-title-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: #087f72;
+}
+
+/* Dark theme */
+:root[data-theme="dark"] .floating-ai-header-text .floating-ai-panel-title {
+  color: #edf7f3;
+}
+
+:root[data-theme="dark"] .floating-ai-header-subtitle {
+  color: #b6c6d1;
+}
+
+:root[data-theme="dark"] .floating-ai-header-brand .floating-ai-title-icon {
+  color: #6ee7c3;
+}
+
+/* ==========================================================
+   FOOTER — PROFESSIONAL SOCIAL MEDIA ICONS
+   ========================================================== */
+
+/* Consistent circular buttons */
+footer .footer-icons .footer-social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 50px;
+  height: 50px;
+  padding: 0;
+
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  background: #35393d;
+  color: #ffffff;
+
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* SVG icon sizing */
+footer .footer-icons .footer-social-icon svg {
+  display: block;
+
+  width: 22px;
+  height: 22px;
+
+  flex-shrink: 0;
+}
+
+/* Hover interaction */
+footer .footer-icons .footer-social-icon:hover {
+  background: #087f72;
+  color: #ffffff;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 6px 16px rgba(8, 127, 114, 0.24);
+}
+
+/* Keyboard accessibility */
+footer .footer-icons .footer-social-icon:focus-visible {
+  outline: 3px solid #5eead4;
+  outline-offset: 3px;
+}
+
+/* Reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  footer .footer-icons .footer-social-icon {
+    transition: none;
+  }
+
+  footer .footer-icons .footer-social-icon:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================
+   FOOTER — CLEAN COPYRIGHT SECTION
+
+   PURPOSE:
+   - Remove the separate dark copyright rectangle
+   - Add a subtle horizontal divider
+   - Improve spacing and alignment
+   - Preserve existing social icons and footer layout
+   ========================================================== */
+
+/* Copyright section */
+footer .copyright {
+  display: block;
+
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+
+  margin: 22px 0 0;
+  padding: 16px 0 0;
+
+  background: transparent;
+  background-image: none;
+
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0;
+
+  box-shadow: none;
+
+  color: #9ca3af;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 650px) {
+  footer .copyright {
+    margin-top: 18px;
+    padding-top: 14px;
+    font-size: 11px;
+  }
+}
+
+/* Footer copyright bottom spacing */
+footer .copyright {
+  padding-bottom: 12px;
+}
+
+/* ==========================================================
+   NURA AI — PROFESSIONAL HOVER NAME
+   ========================================================== */
+
+.floating-ai-tooltip {
+  background: #123b5d;
+  color: #ffffff;
+
+  padding: 9px 13px;
+  border-radius: 9px;
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* Dark theme */
+:root[data-theme="dark"] .floating-ai-tooltip {
+  background: #e8f3f1;
+  color: #153f3c;
+}
+
+/* ==========================================================
+   END — FLOATING ACADEMIC AI ASSISTANT
+   ========================================================== */
+
+/* ==========================================================
+   GITHUB STATISTICS — VISUAL REFINEMENTS
+
+   PAGE:
+   github.html
+
+   PURPOSE:
+   01. Prevent unnecessary profile-card stretching
+   02. Improve GitHub contribution calendar colors
+   03. Improve repository readability and spacing
+   04. Support light and dark themes
+   05. Maintain responsive mobile layout
+   06. Support keyboard accessibility
+   07. Respect reduced-motion preferences
+
+   IMPORTANT:
+   - Existing HTML IDs and classes are preserved.
+   - Existing GitHub API functionality is unchanged.
+   - Actual GitHub statistics are not modified.
+   ========================================================== */
+
+
+/* ==========================================================
+   01. PROFILE AND ACTIVITY PANEL ALIGNMENT
+   ========================================================== */
+
+/* Prevent equal-height stretching */
+.github-page .github-grid {
+  align-items: start;
+}
+
+/* Profile card follows its natural content height */
+.github-page .github-profile {
+  align-self: start;
+  height: auto;
+  min-height: 0;
+}
+
+/* Activity panel follows its natural content height */
+.github-page .github-activity {
+  align-self: start;
+  height: auto;
+}
+
+
+/* ==========================================================
+   02. CONTRIBUTION CALENDAR — SHARED STYLING
+   ========================================================== */
+
+/* Contribution calendar squares */
+.github-page .activity-heatmap .heat {
+  display: block;
+
+  background-color: #ebedf0;
+  border-radius: 2px;
+
+  transition: background-color 0.2s ease;
+}
+
+/* Hide week-alignment placeholders */
+.github-page .activity-heatmap .heat-empty {
+  visibility: hidden;
+}
+
+
+/* ==========================================================
+   03. CONTRIBUTION CALENDAR — LIGHT THEME
+   ========================================================== */
+
+/* Zero contributions */
+.github-page .activity-heatmap .level-0 {
+  background-color: #ebedf0;
+}
+
+/* Low contribution activity */
+.github-page .activity-heatmap .level-1 {
+  background-color: #9be9a8;
+}
+
+/* Moderate contribution activity */
+.github-page .activity-heatmap .level-2 {
+  background-color: #40c463;
+}
+
+/* High contribution activity */
+.github-page .activity-heatmap .level-3 {
+  background-color: #30a14e;
+}
+
+/* Highest contribution activity */
+.github-page .activity-heatmap .level-4 {
+  background-color: #216e39;
+}
+
+
+/* ==========================================================
+   04. CONTRIBUTION CALENDAR — DARK THEME
+   ========================================================== */
+
+/* Zero contributions */
+:root[data-theme="dark"] .github-page .activity-heatmap .level-0 {
+  background-color: #2d4050;
+}
+
+/* Low contribution activity */
+:root[data-theme="dark"] .github-page .activity-heatmap .level-1 {
+  background-color: #0e4429;
+}
+
+/* Moderate contribution activity */
+:root[data-theme="dark"] .github-page .activity-heatmap .level-2 {
+  background-color: #006d32;
+}
+
+/* High contribution activity */
+:root[data-theme="dark"] .github-page .activity-heatmap .level-3 {
+  background-color: #26a641;
+}
+
+/* Highest contribution activity */
+:root[data-theme="dark"] .github-page .activity-heatmap .level-4 {
+  background-color: #39d353;
+}
+
+
+/* ==========================================================
+   05. RECENT PUBLIC REPOSITORIES — LAYOUT
+   ========================================================== */
+
+/* Repository list container */
+.github-page .github-repo-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Individual repository row */
+.github-page .github-repo-list .repo-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 14px;
+  padding: 15px 0;
+
+  border-bottom:
+    1px solid rgba(100, 116, 139, 0.16);
+
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease;
+}
+
+/* Remove divider after final repository */
+.github-page .github-repo-list .repo-row:last-child {
+  border-bottom: none;
+}
+
+
+/* ==========================================================
+   06. REPOSITORY TITLE
+   ========================================================== */
+
+.github-page .github-repo-list .repo-row strong {
+  color: #245b83;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* Repository title hover */
+.github-page .github-repo-list .repo-row:hover strong {
+  color: #087f72;
+  text-decoration: underline;
+}
+
+
+/* ==========================================================
+   07. REPOSITORY METADATA
+   ========================================================== */
+
+.github-page .github-repo-list .repo-row span {
+  flex-shrink: 0;
+
+  color: #64748b;
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  white-space: nowrap;
+}
+
+
+/* ==========================================================
+   08. DARK THEME — REPOSITORIES
+   ========================================================== */
+
+:root[data-theme="dark"] .github-page .github-repo-list .repo-row {
+  border-bottom-color:
+    rgba(203, 213, 225, 0.14);
+}
+
+/* Dark theme repository title */
+:root[data-theme="dark"] .github-page .github-repo-list .repo-row strong {
+  color: #a8d9f5;
+}
+
+/* Dark theme repository metadata */
+:root[data-theme="dark"] .github-page .github-repo-list .repo-row span {
+  color: #b1c4d2;
+}
+
+/* Dark theme hover */
+:root[data-theme="dark"] .github-page .github-repo-list .repo-row:hover strong {
+  color: #6ee7c3;
+}
+
+
+/* ==========================================================
+   09. KEYBOARD ACCESSIBILITY
+   ========================================================== */
+
+.github-page .github-repo-list .repo-row:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+
+  border-radius: 4px;
+}
+
+
+/* ==========================================================
+   10. MOBILE RESPONSIVENESS
+   ========================================================== */
+
+@media (max-width: 650px) {
+
+  /* Allow repository title and metadata to stack */
+  .github-page .github-repo-list .repo-row {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 5px;
+    padding: 13px 0;
+  }
+
+  /* Allow metadata text to wrap */
+  .github-page .github-repo-list .repo-row span {
+    white-space: normal;
+  }
+
+}
+
+
+/* ==========================================================
+   11. REDUCED-MOTION ACCESSIBILITY
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .github-page .activity-heatmap .heat,
+  .github-page .github-repo-list .repo-row {
+    transition: none;
+  }
+
+}
+
+/* GitHub data-source note */
+
+.github-page .github-data-note {
+    margin-top: 24px;
+    padding-top: 14px;
+
+    border-top: 1px solid rgba(100, 116, 139, 0.18);
+
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Dark mode */
+:root[data-theme="dark"] .github-page .github-data-note {
+    color: #b6c6d1;
+    border-top-color: rgba(203, 213, 225, 0.14);
+}
+
+
+/* ==========================================================
+   GITHUB — REPOSITORY CARD REFINEMENT
+   ========================================================== */
+
+/* Subtle interactive repository rows */
+.github-page .github-repo-list .repo-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    margin-bottom: 9px;
+    padding: 13px 15px;
+
+    background: #f5f8fb;
+    border: 1px solid #e4eaf0;
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Light theme hover */
+.github-page .github-repo-list .repo-row:hover {
+    background: #eaf5f4;
+    border-color: #b8ded7;
+    transform: translateY(-2px);
+}
+
+/* Repository name */
+.github-page .github-repo-list .repo-row strong {
+    color: #245b83;
+    overflow-wrap: anywhere;
+}
+
+/* Repository metadata */
+.github-page .github-repo-list .repo-row span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Dark theme */
+:root[data-theme="dark"]
+.github-page .github-repo-list .repo-row {
+    background: #263d50;
+    border-color: #334e63;
+}
+
+/* Dark theme hover */
+:root[data-theme="dark"]
+.github-page .github-repo-list .repo-row:hover {
+    background: #2e4a5f;
+    border-color: #4f8193;
+}
+
+/* Dark theme repository name */
+:root[data-theme="dark"]
+.github-page .github-repo-list .repo-row strong {
+    color: #c1e4fa;
+}
+
+/* Dark theme repository metadata */
+:root[data-theme="dark"]
+.github-page .github-repo-list .repo-row span {
+    color: #b4c7d5;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    .github-page .github-repo-list .repo-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .github-page .github-repo-list .repo-row {
+        transition: none;
+    }
+
+    .github-page .github-repo-list .repo-row:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================================
+   GITHUB STATISTICS — MOBILE LAYOUT FIX
+
+   PURPOSE:
+   01. Prevent horizontal page overflow
+   02. Keep profile and activity panels within the viewport
+   03. Allow only the contribution calendar to scroll
+   04. Preserve desktop layout and both themes
+   ========================================================== */
+
+/* Allow grid children to shrink correctly */
+.github-page .github-grid,
+.github-page .github-profile,
+.github-page .github-activity {
+    min-width: 0;
+}
+
+/* Keep the calendar scroll area inside its parent */
+.github-page .github-heatmap-scroll {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding-bottom: 8px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #87a4b7 transparent;
+}
+
+/* Desktop: retain existing calendar dimensions */
+.github-page .github-heatmap-scroll .activity-heatmap {
+    width: 100%;
+}
+
+/* ==========================================================
+   MOBILE — 650px AND BELOW
+   ========================================================== */
+
+@media (max-width: 650px) {
+
+    /* Force a single-column page layout */
+    .github-page .github-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Prevent profile and activity panel overflow */
+    .github-page .github-profile,
+    .github-page .github-activity {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
+
+    /* Keep the header within the screen */
+    .github-page .github-top-inner {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .github-page .github-top-inner h1 {
+        min-width: 0;
+        font-size: clamp(15px, 4.5vw, 19px);
+    }
+
+    /* Prevent the calendar from enlarging the page */
+    .github-page .github-heatmap-scroll {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+    }
+
+    /* Maintain calendar width inside its scroll area */
+    .github-page .github-heatmap-scroll .activity-heatmap {
+        width: max-content;
+        min-width: 100%;
+    }
+
+    /* Keep profile statistic boxes responsive */
+    .github-page .stat-pair {
+        min-width: 0;
+    }
+
+    .github-page .stat-pair > div {
+        min-width: 0;
+    }
+
+    /* Allow long biography text to wrap */
+    .github-page #github-bio {
+        overflow-wrap: anywhere;
+    }
+
+    /* Improve contribution summary readability */
+    .github-page .contribution-stat strong {
+        font-size: clamp(20px, 6vw, 28px);
+    }
+
+    .github-page .contribution-stat span,
+    .github-page .github-metrics span {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+    .github-page .activity-heatmap .heat {
+        transition: none;
+    }
+}
+
+/* ==========================================================
+   GITHUB STATISTICS — MOBILE SPACING REFINEMENT
+   ========================================================== */
+
+@media (max-width: 650px) {
+
+    /* Slightly reduce profile card padding */
+    .github-page .github-profile {
+        padding: 22px 20px;
+    }
+
+    /* Reduce space between profile sections */
+    .github-page .github-profile .stat-pair {
+        margin-top: 18px;
+        margin-bottom: 20px;
+    }
+
+    /* Compact statistics cards */
+    .github-page .github-profile .stat-pair > div {
+        padding: 16px 14px;
+    }
+
+    /* Improve activity panel spacing */
+    .github-page .github-activity {
+        padding: 22px 20px;
+    }
+
+    /* Improve heading readability */
+    .github-page .github-activity h2 {
+        font-size: 21px;
+        line-height: 1.35;
+    }
+
+}
+
+/* ==========================================================
+   END — GITHUB STATISTICS VISUAL REFINEMENTS
+   ========================================================== */
+
+/* ==========================================================
+   MOBILE FLOATING CONTROLS — NURA AI AND CV
+
+   Scope: mobile screens only (650px and below).
+   Desktop layout, panel behavior, and JavaScript are unchanged.
+   ========================================================== */
+
+@media (max-width: 650px) {
+  /* Smaller 46px buttons reduce obstruction of page content. */
+  .floating-ai-widget {
+    left: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .floating-ai-button {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+  }
+
+  .floating-ai-button .floating-ai-icon {
+    width: 31px;
+    height: 31px;
+  }
+
+  .floating-cv {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+  }
+
+  .floating-cv > svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  /* Keep each message just above its smaller floating button. */
+  .floating-ai-panel {
+    bottom: calc(100% + 10px);
+    max-width: calc(100vw - 24px);
+  }
+
+  .floating-cv-notification {
+    right: 12px;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 24px);
+  }
+}
+
+/* ==========================================================
+   MOBILE FLOATING BUTTONS — TOOLTIP REFINEMENT
+
+   PURPOSE:
+   - Prevent hover labels from covering mobile content
+   - Preserve desktop hover tooltips
+   - Preserve keyboard-accessible focus labels
+   ========================================================== */
+
+@media (max-width: 650px) {
+
+    /* Hide mouse-hover labels on mobile */
+    .floating-cv:hover .floating-cv-tooltip,
+    .floating-ai-button:hover .floating-ai-tooltip {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    /* Keep tooltip available for keyboard navigation */
+    .floating-cv:focus-visible .floating-cv-tooltip,
+    .floating-ai-button:focus-visible .floating-ai-tooltip {
+        opacity: 1;
+        visibility: visible;
+    }
+
+}

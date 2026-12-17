@@ -1,499 +1,853 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <!-- =========================================================
+       01. DOCUMENT METADATA
+       Basic information, responsive settings, and page title.
+       ========================================================= -->
 
-<head>
-  <!-- 🎯 Meta & Page Info -->
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Najeeb Ullah | AI Researcher & Software Engineer</title>
+    <meta charset="utf-8" />
 
-  <!-- 🧩 Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
 
-  <!-- 🎨 External Stylesheets -->
-  <link rel="stylesheet" href="css/style.css" />
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-  />
-</head>
+    <meta name="description" content="Academic portfolio of Najeeb Ullah" />
 
-<body>
-  <!-- 🌐 Navbar Section -->
-  <header class="navbar">
-    <div class="logo">
-      <a href="#home"><span class="first">Najeeb</span><span class="last">Ullah</span></a>
-    </div>
+    <title>Najeeb Ullah | Academic Portfolio</title>
 
-    <!-- 📱 Hamburger Toggle -->
-    <div class="menu-toggle" id="menu-toggle">
-      <span></span><span></span><span></span>
-    </div>
+    <!-- Main website stylesheet -->
+    <link rel="stylesheet" href="assets/css/style.css" />
 
-    <!-- 🧭 Menu Links -->
-    <nav class="nav-menu" id="nav-menu">
-      <ul>
-        <li><a href="#home" class="active">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#professors">Professors</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#certificates">Certificates</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+    <!-- Main JavaScript: content, filters, pagination, and theme -->
+    <script defer src="assets/js/main.js"></script>
+  </head>
 
-      <!-- 🌗 Theme Toggle -->
-      <div class="theme-container">
-        <button id="theme-toggle" class="theme-toggle" data-tooltip="Switch Theme">🌙</button>
+  <body>
+    <!-- =========================================================
+       02. ACCESSIBILITY
+       Allows keyboard users to skip directly to main content.
+       ========================================================= -->
+
+    <a class="skip" href="#main"> Skip to content </a>
+
+    <!-- =========================================================
+       03. HERO / PROFILE HEADER
+       Contains the banner, profile photograph, and introduction.
+
+       FUTURE UPDATES:
+       - Change the profile image using the src attribute.
+       - Edit the subtitle when your academic position changes.
+       - Keep the home ID for navigation.
+       ========================================================= -->
+
+    <header class="hero" id="home">
+      <!-- Banner background -->
+      <div class="banner-placeholder"></div>
+
+      <!-- Profile information -->
+      <div class="hero-content">
+        <!-- Profile photograph -->
+        <div class="portrait">
+          <img
+            src="assets/images/background/profile pc.jpeg"
+            alt="Najeeb Ullah - Profile Photograph"
+            class="profile-photo"
+          />
+        </div>
+
+        <!-- Name and current academic position -->
+        <h1>Najeeb Ullah</h1>
+
+        <p class="subtitle">Master's Student · AI Research Assistant</p>
+
+        <p>National Taipei University · IFIT Lab</p>
+
+        <!-- Navigation to research projects -->
+        <a class="hero-btn" href="#research"> Explore My Research ↓ </a>
+      </div>
+    </header>
+
+    <!-- =========================================================
+       04. MAIN NAVIGATION
+       Navigation links correspond to section IDs below.
+
+       IMPORTANT:
+       Keep the IDs menu-button, nav-links, and theme-toggle
+       unchanged because main.js uses them.
+       ========================================================= -->
+
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="nav-wrap">
+        <!-- Home navigation -->
+        <a class="brand" href="#home"> ⌂ <span>Home</span> </a>
+
+        <!-- Mobile navigation button -->
+        <button
+          class="menu-button"
+          id="menu-button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          ☰ Menu
+        </button>
+
+        <!-- Main navigation links -->
+        <div class="nav-links" id="nav-links">
+          <a href="#education">Education</a>
+
+          <a href="#experience">Experience</a>
+
+          <a href="#research">Research Projects</a>
+
+          <a href="#publications">Publications</a>
+
+          <a href="#conferences">Conferences</a>
+
+          <a href="#recognition">Certifications &amp; Awards</a>
+
+          <a href="#courses">Master's Courses</a>
+
+          <a href="#schools">Institutions</a>
+
+          <!-- Separate GitHub statistics page -->
+          <a href="github.html" class="github-nav"> ⌘ GitHub </a>
+        </div>
+
+        <!-- Light / dark theme toggle -->
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to dark theme"
+          title="Toggle light/dark colors"
+        >
+          ☾
+        </button>
       </div>
     </nav>
-  </header>
 
-  <!-- 🏠 Hero Section -->
-  <section id="home" class="hero">
-    <div class="hero-content">
-      <div class="profile-wrapper">
-    <img src="image/najeeb dp.jpg" alt="Najeeb Ullah"
-     style="width:180px;height:180px;object-fit:cover;object-position:center 25%;border-radius:50%;border:4px solid white;" />
+    <!-- =========================================================
+       05. MAIN WEBSITE CONTENT
+       All academic portfolio sections are contained here.
+       ========================================================= -->
+
+    <main id="main">
+      <!-- =======================================================
+         05.1 ABOUT ME
+         Personal academic introduction and research interests.
+
+         FUTURE UPDATE:
+         Revise this paragraph when your academic status changes.
+         ======================================================= -->
+
+      <section class="section introduction container" id="about">
+        <p class="eyebrow">ABOUT ME</p>
+
+        <h2>
+          Advancing Artificial Intelligence Through Research and Innovation
+        </h2>
+
+        <p>
+          I am a Master's student at National Taipei University, Taiwan, and an
+          AI Research Assistant at the Intelligent Financial Innovation
+          Technology Lab (IFIT Lab). With a background in Software Engineering,
+          my research focuses on developing intelligent, data-driven solutions
+          using Deep Learning, Computer Vision, Natural Language Processing, and
+          Explainable Artificial Intelligence. My work spans medical imaging,
+          multilingual healthcare applications, biomedical signal analysis, and
+          predictive modeling, with an emphasis on practical and interpretable
+          AI systems.
+        </p>
+      </section>
+
+      <!-- =======================================================
+         05.2 EDUCATION
+         Education cards are generated dynamically by main.js.
+
+         DATA SOURCE:
+         data.education
+
+         IMPORTANT:
+         Do not rename education-list or education-pagination.
+         ======================================================= -->
+
+      <section class="section tinted" id="education">
+        <div class="container">
+          <h2 class="section-title">Educational Background</h2>
+
+          <!-- Education sorting options -->
+          <div class="toolbar">
+            <label for="education-sort"> Sort by: </label>
+
+            <select id="education-sort">
+              <option value="newest">Newest to Oldest</option>
+
+              <option value="oldest">Oldest to Newest</option>
+            </select>
+          </div>
+
+          <!-- JavaScript-generated education cards -->
+          <div class="grid two" id="education-list"></div>
+
+          <!-- Education pagination -->
+          <div
+            class="pagination"
+            id="education-pagination"
+            aria-label="Education pages"
+          ></div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+         05.3 RESEARCH & WORK EXPERIENCE
+         Displays research assistantships and professional roles.
+
+         DATA SOURCE:
+         data.experience
+         ======================================================= -->
+
+      <section class="section" id="experience">
+        <div class="container">
+          <h2 class="section-title">Research &amp; Work Experience</h2>
+
+          <!-- Experience timeline generated by JavaScript -->
+          <div class="timeline" id="experience-list"></div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+         05.4 RESEARCH PROJECTS
+         Displays research projects, descriptions, and keywords.
+
+         DATA SOURCE:
+         data.research
+
+         FUTURE UPDATES:
+         - Add new research projects in main.js.
+         - Replace project image placeholders when available.
+         - Update project details without changing this layout.
+         ======================================================= -->
+
+      <section class="section tinted" id="research">
+        <div class="container">
+          <h2 class="section-title">Research Projects</h2>
+
+          <!-- Automatically calculated number of projects -->
+          <div class="total-counter">
+            ◈ Total Projects:
+            <strong id="projects-total">0</strong>
+          </div>
+
+          <!-- Research section introduction -->
+          <p class="section-note">
+            Exploring artificial intelligence through research in medical
+            imaging, computer vision, natural language processing, and
+            intelligent healthcare applications.
+          </p>
+
+          <!-- Research project cards -->
+          <div class="grid three" id="research-list"></div>
+
+          <!-- Research project pagination -->
+          <div
+            class="pagination"
+            id="research-pagination"
+            aria-label="Research project pages"
+          ></div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+         05.5 PUBLICATIONS
+         Displays conference papers and journal manuscripts.
+
+         DATA SOURCE:
+         data.publications
+
+         IMPORTANT:
+         Publication status is maintained in main.js.
+         ======================================================= -->
+
+      <section class="section" id="publications">
+        <div class="container">
+          <h2 class="section-title">Publications</h2>
+
+          <!-- Publication counter -->
+          <div class="total-counter">
+            ▣ Total Publications / Submissions:
+            <strong id="publications-total">0</strong>
+          </div>
+
+          <!-- Publication entries -->
+          <div id="publications-list"></div>
+
+          <!-- Publication pagination -->
+          <div
+            class="pagination"
+            id="publications-pagination"
+            aria-label="Publication pages"
+          ></div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+         05.6 CONFERENCES & PRESENTATIONS
+         Displays conference participation and presentations.
+
+         DATA SOURCE:
+         data.conferences
+
+         FUTURE UPDATES:
+         Add conference entries and presentation information
+         to main.js.
+         ======================================================= -->
+
+      <section class="section tinted" id="conferences">
+        <div class="container">
+          <h2 class="section-title">Conferences &amp; Presentations</h2>
+
+          <!-- Conference counter -->
+          <div class="total-counter">
+            ◉ Total Conference Entries:
+            <strong id="conferences-total">0</strong>
+          </div>
+
+          <!-- Conference sorting -->
+          <div class="toolbar">
+            <label for="conference-sort"> Sort by: </label>
+
+            <select id="conference-sort">
+              <option value="newest">Newest to Oldest</option>
+
+              <option value="oldest">Oldest to Newest</option>
+            </select>
+          </div>
+
+          <!-- Conference cards -->
+          <div class="grid three" id="conferences-list"></div>
+
+          <!-- Conference pagination -->
+          <div
+            class="pagination"
+            id="conferences-pagination"
+            aria-label="Conference pages"
+          ></div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+         05.7 CERTIFICATIONS & AWARDS
+         Displays academic honors and professional certificates.
+
+         DATA SOURCE:
+         data.recognition
+
+         FILTER TYPES:
+         all         = Awards and certificates
+         award       = Honors and awards
+         certificate = Professional certifications
+
+         IMPORTANT:
+         These values must match the type properties in main.js.
+         ======================================================= -->
+
+      <section class="section" id="recognition">
+        <div class="container">
+          <h2 class="section-title">Certifications &amp; Awards</h2>
+
+          <!-- Certificate and award counters -->
+          <div class="counter-row">
+            <div class="total-counter">
+              ✦ Total Certificates:
+              <strong id="certificates-total">0</strong>
+            </div>
+
+            <div class="total-counter">
+              ★ Total Awards:
+              <strong id="awards-total">0</strong>
+            </div>
+          </div>
+
+          <!-- Recognition category filters -->
+          <div class="filters" id="recognition-filter">
+            <button class="active" data-type="all">All</button>
+
+            <button data-type="award">Awards &amp; Honors</button>
+
+            <button data-type="certificate">Certifications</button>
+          </div>
+
+          <!-- Recognition cards -->
+          <div class="grid three" id="recognition-list"></div>
+
+          <!-- Recognition pagination -->
+          <div
+            class="pagination"
+            id="recognition-pagination"
+            aria-label="Certifications and awards pages"
+          ></div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+         05.8 MASTER'S COURSES
+         Displays academic course presentations and assignments.
+
+         DATA SOURCE:
+         data.courses
+
+         SEMESTER VALUES:
+         1 = Master's 1st Fall
+         2 = Master's 1st Spring
+         3 = Master's 2nd Fall
+         4 = Master's 2nd Spring
+
+         FUTURE UPDATES:
+         Add PowerPoint and PDF paths in main.js.
+         ======================================================= -->
+
+      <section class="section tinted" id="courses">
+        <div class="container">
+          <h2 class="section-title">Master's Courses</h2>
+          <!-- Master's Courses: Section description -->
+          <p class="section-note">
+            Explore my master's coursework, including course materials, academic
+            presentations, assignments, and selected learning resources.
+          </p>
+
+          <!-- Semester selection buttons -->
+          <div class="filters" id="semester-filter">
+            <button class="active" data-semester="1">Master's 1st Fall</button>
+
+            <button data-semester="2">Master's 1st Spring</button>
+
+            <button data-semester="3">Master's 2nd Fall</button>
+
+            <button data-semester="4">Master's 2nd Spring</button>
+          </div>
+
+          <!-- Course presentation cards -->
+          <div class="grid three" id="course-list"></div>
+
+          <!-- Course pagination -->
+          <div
+            class="pagination"
+            id="course-pagination"
+            aria-label="Course pages"
+          ></div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+     05.9 ACADEMIC INSTITUTIONS
+
+     Displays universities associated with academic education.
+
+     UNIVERSITY LOGOS:
+     NTPU: assets/images/background/NTPU_logo.png
+     HU:   assets/images/background/HU_logo.jpeg
+
+     FUTURE UPDATES:
+     - Update university names and descriptions here.
+     - Replace logo images without changing the HTML structure.
+     - Maintain existing CSS classes for consistent styling.
+     ======================================================= -->
+
+      <section class="section" id="schools">
+        <div class="container">
+          <h2 class="section-title">Academic Institutions</h2>
+
+          <div class="grid two schools">
+            <!-- ===================================================
+           National Taipei University (NTPU)
+           =================================================== -->
+
+            <div>
+              <!-- NTPU official university logo -->
+              <div class="school-icon">
+                <img
+                  src="assets/images/background/NTPU_logo.png"
+                  alt="National Taipei University Logo"
+                  class="school-logo"
+                  loading="lazy"
+                />
+              </div>
+
+              <!-- University name -->
+              <h3>National Taipei University</h3>
+
+              <!-- Academic qualification -->
+              <p>Taiwan · Master's Studies</p>
+            </div>
+
+            <!-- ===================================================
+           Hazara University (HU)
+           =================================================== -->
+
+            <div>
+              <!-- Hazara University official logo -->
+              <div class="school-icon">
+                <img
+                  src="assets/images/background/HU_logo.jpeg"
+                  alt="Hazara University Logo"
+                  class="school-logo"
+                  loading="lazy"
+                />
+              </div>
+
+              <!-- University name -->
+              <h3>Hazara University</h3>
+
+              <!-- Academic qualification -->
+              <p>Pakistan · BSc Software Engineering</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Professional floating CV button -->
+
+    <a
+      href="mailto:nuhm410@gmail.com?subject=Curriculum%20Vitae%20Request"
+      class="floating-cv"
+      aria-label="Request Curriculum Vitae by Email"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="25"
+        height="25"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <circle cx="12" cy="13" r="2" />
+        <path d="M8.5 19a3.5 3.5 0 0 1 7 0" />
+      </svg>
+
+      <span class="floating-cv-tooltip" aria-hidden="true">
+        Request Curriculum Vitae
+      </span>
+    </a>
+
+    <!-- ======================================================
+     FLOATING ACADEMIC AI ASSISTANT
+
+     PURPOSE:
+     Display a friendly academic chatbot placeholder
+     for future AI integration.
+
+     FEATURES:
+     01. Smiling SVG robot icon
+     02. Circular floating chatbot button
+     03. Custom hover tooltip
+     04. Professional brain-circuit header icon
+     05. Coming Soon information panel
+     06. Accessible close button
+     07. Future chatbot integration
+
+     IMPORTANT:
+     Existing JavaScript IDs and CSS classes are preserved.
+     ====================================================== -->
+
+    <div class="floating-ai-widget">
+      <!-- ====================================================
+       01. FLOATING CHATBOT BUTTON
+       ==================================================== -->
+
+      <button
+        type="button"
+        class="floating-ai-button"
+        id="floating-ai-button"
+        aria-label="Open Academic AI Assistant"
+        aria-controls="floating-ai-panel"
+        aria-expanded="false"
+      >
+        <!-- Friendly smiling robot -->
+        <svg
+          class="floating-ai-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="38"
+          height="38"
+          viewBox="0 0 48 48"
+          fill="none"
+          aria-hidden="true"
+        >
+          <!-- Robot antenna -->
+          <path
+            d="M24 7V12"
+            stroke="#ffffff"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+
+          <circle cx="24" cy="6" r="3" fill="#7dd3fc" />
+
+          <!-- White rounded robot head -->
+          <rect x="7" y="13" width="34" height="27" rx="11" fill="#ffffff" />
+
+          <!-- Dark navy face screen -->
+          <rect x="11" y="17" width="26" height="19" rx="8" fill="#123b5d" />
+
+          <!-- Left smiling eye -->
+          <path
+            d="M16 25Q19 21 22 25"
+            stroke="#7dd3fc"
+            stroke-width="2.7"
+            stroke-linecap="round"
+            fill="none"
+          />
+
+          <!-- Right smiling eye -->
+          <path
+            d="M26 25Q29 21 32 25"
+            stroke="#7dd3fc"
+            stroke-width="2.7"
+            stroke-linecap="round"
+            fill="none"
+          />
+
+          <!-- Friendly smile -->
+          <path
+            d="M20 30Q24 34 28 30"
+            stroke="#7dd3fc"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            fill="none"
+          />
+        </svg>
+
+        <!-- NURA AI hover tooltip -->
+        <span class="floating-ai-tooltip" aria-hidden="true">
+          NURA AI · Your Research Companion
+        </span>
+      </button>
+
+      <!-- ====================================================
+       02. COMING SOON PANEL
+       ==================================================== -->
+
+      <div
+        class="floating-ai-panel"
+        id="floating-ai-panel"
+        role="region"
+        aria-label="Academic AI Assistant information"
+        hidden
+      >
+        <!-- ==================================================
+     02.1 PANEL HEADER — NURA AI
+     ================================================== -->
+
+        <div class="floating-ai-panel-header">
+          <!-- Brand icon, title, and subtitle -->
+          <div class="floating-ai-header-brand">
+            <!-- Professional brain-circuit icon -->
+            <svg
+              class="floating-ai-title-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 18V5" />
+
+              <path d="M15 13a4.17 4.17 0 0 1-3-4" />
+
+              <path
+                d="M17.6 6.5A3 3 0 0 0 12 5a3 3 0 0 0-5.6 1.5A4 4 0 0 0 5 13a4 4 0 0 0 2 6.5A3 3 0 0 0 12 18a3 3 0 0 0 5 1.5A4 4 0 0 0 19 13a4 4 0 0 0-1.4-6.5Z"
+              />
+
+              <path d="M9 13a4.17 4.17 0 0 0 3-4" />
+            </svg>
+
+            <!-- NURA AI branding -->
+            <div class="floating-ai-header-text">
+              <span class="floating-ai-panel-title"> NURA AI </span>
+
+              <span class="floating-ai-header-subtitle">
+                Your Research Companion
+              </span>
+            </div>
+          </div>
+
+          <!-- Close panel button -->
+          <button
+            type="button"
+            class="floating-ai-close"
+            id="floating-ai-close"
+            aria-label="Close NURA AI"
+          >
+            &times;
+          </button>
+        </div>
+
+        <!-- ==================================================
+         03. COMING SOON MESSAGE
+         ================================================== -->
+
+        <div class="floating-ai-panel-body">
+          <!-- Announcement -->
+          <div class="floating-ai-coming-soon">Coming Soon! ✨</div>
+
+          <!-- Introduction -->
+          <p>
+            Hello! I'm your future Academic AI Assistant. Soon, I'll be here to
+            help you explore Najeeb Ullah's research, publications, academic
+            projects, and professional background.
+          </p>
+
+          <!-- Development status -->
+          <p class="floating-ai-note">
+            I'm currently under development. Thank you for your interest!
+          </p>
+        </div>
       </div>
-      
-      <h1>I'm <span class="highlight">Najeeb Ullah</span></h1>
-      <h2>
-        <a href="https://www.aifitesg.org/" target="_blank" class="link-highlight">AI Research Assistant at IFIT Lab</a>
-      </h2>
+    </div>
 
-      <p id="typewriter"></p>
+    <!-- =========================================================
+     06. FOOTER
 
-      <div class="buttons">
-        <a href="#projects" class="btn">View Research</a>
-        <a href="#contact" class="btn secondary">Contact Me</a>
-      </div>
+     PURPOSE:
+     Professional social media and contact section.
 
-      <div class="university-tag" style="text-align:center;width:100%;display:flex;justify-content:center;">
-        <p class="university glow-pulse" style="margin:0;text-align:center;">
-          🎓
-          <a href="https://www.ntpu.edu.tw/" target="_blank" class="link-highlight">
-            National Taipei University, Taiwan
+     FEATURES:
+     01. Professional GitHub SVG icon
+     02. Official-style LinkedIn SVG icon
+     03. Clean email SVG icon
+     04. Accessible social media links
+     05. Consistent circular icon styling
+     06. Automatic copyright year
+
+     IMPORTANT:
+     - Existing links are preserved.
+     - Existing footer-icons class is preserved.
+     - Existing year ID is preserved.
+     - JavaScript functionality remains unchanged.
+     ========================================================= -->
+
+    <footer>
+      <div class="container">
+        <!-- =====================================================
+         01. FOOTER HEADING
+         ===================================================== -->
+
+        <p class="footer-heading">CONNECT WITH ME</p>
+
+        <!-- =====================================================
+         02. SOCIAL MEDIA & CONTACT LINKS
+         ===================================================== -->
+
+        <div class="footer-icons">
+          <!-- ===================================================
+           GITHUB STATISTICS PAGE
+
+           GitHub Username: najeebullahr
+           Destination: github.html
+           =================================================== -->
+
+          <a
+            href="github.html"
+            class="footer-social-icon"
+            aria-label="View Najeeb Ullah's GitHub Statistics"
+            title="View My GitHub Statistics"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 19c-4.3 1.4-4.3-2.5-6-3" />
+
+              <path
+                d="M15 22v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"
+              />
+            </svg>
           </a>
-        </p>
-      </div>
 
-      <a href="#about" class="scroll-indicator">
-        <div class="scroll-line"></div>
-        <span class="scroll-text">Scroll to Explore</span>
-        <div class="scroll-arrow">↓</div>
-      </a>
+          <!-- ===================================================
+           LINKEDIN PROFESSIONAL PROFILE
+           =================================================== -->
 
-    </div>
-  </section>
-  <section id="about" class="about">
-    <div class="container">
-      <h2 class="fade-zoom">About Me</h2>
-      <p class="fade-left">
-        I’m an <strong>AI researcher</strong> and graduate student at
-        <strong>National Taipei University</strong>, passionate about using
-        <span class="highlight">deep learning</span> and
-        <span class="highlight">medical imaging</span> to improve healthcare diagnostics.
-      </p>
+          <a
+            href="https://www.linkedin.com/in/najeebullahr"
+            class="footer-social-icon"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Najeeb Ullah LinkedIn Profile"
+            title="Visit My LinkedIn Profile"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0Z"
+              />
+            </svg>
+          </a>
 
-      <p class="fade-right">
-        My current research focuses on developing
-        <strong>AI-based detection models for dental implants</strong> in panoramic radiographs,
-        combining computer vision and clinical insight to enhance diagnostic precision
-        and workflow efficiency.
-      </p>
-    </div>
-  </section>
+          <!-- ===================================================
+           PROFESSIONAL EMAIL CONTACT
+           =================================================== -->
 
-  <!-- 🎓 Education -->
-  <section id="education" class="education">
-    <h2>Education</h2>
-    <div class="timeline">
-      <div class="edu-card">
-        <div class="edu-header">
-          <a href="https://www.ntpu.edu.tw" target="_blank"><img src="image/ntpulogo.png" alt="NTPU"
-              class="uni-logo" /></a>
-          <div>
-            <h3>MSc. Smart Healthcare Management (SHM)</h3>
-            <p><strong>National Taipei University</strong> | 2025 – Present</p>
-          </div>
+          <a
+            href="mailto:nuhm410@gmail.com"
+            class="footer-social-icon"
+            aria-label="Email Najeeb Ullah"
+            title="Send an Email"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+          </a>
         </div>
-      </div>
+        <!-- End footer-icons -->
 
-      <div class="edu-card">
-        <div class="edu-header">
-          <a href="https://www.hu.edu.pk" target="_blank"><img src="image/Hazara_University_logo.jpeg"
-              alt="Hazara University" class="uni-logo" /></a>
-          <div>
-            <h3>BSc. Software Engineering</h3>
-            <p><strong>Hazara University, Pakistan</strong> | 2020 – 2024</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        <!-- =====================================================
+         03. COPYRIGHT INFORMATION
 
-  <!-- 👨‍🏫 Professors -->
-  <section id="professors" class="professors">
-    <h2>Professors & Collaborations</h2>
-    <div class="prof-grid">
-      <div class="prof-card">
-        <div class="prof-img">
-          <img src="image/profile.png" alt="xxxxx" />
-        </div>
-        <h3>xxxxxxxx</h3>
-        <h4>xxxxxxxxxxxx</h4>
-        <p>xxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
-        <a href=" " target="_blank" class="prof-link">Visit Profile</a>
-      </div>
+         The current year is inserted automatically by main.js.
+         ===================================================== -->
 
-      <div class="prof-card">
-        <div class="prof-img">
-          <img src="image/Dr_day.jpg" alt="Prof. Min-Yuh Day" />
-        </div>
-
-        <h3>Prof. Min-Yuh Day 戴敏育</h3>
-        <h4>Director, IFIT Lab</h4>
-
-        <p>
-          Professor Min-Yuh Day is a leading expert in <strong>Artificial Intelligence</strong> and
-          <strong>Smart Healthcare Systems</strong> at
-          <strong>National Taipei University</strong>.
-          As the Director of IFIT Lab, He spearheads innovative research combining
-          <strong>deep learning</strong>, <strong>data science</strong>, and
-          <strong>digital health technologies</strong> to advance intelligent medical solutions.
-        </p>
-
-        <p>
-          He also serves as the <strong>Principal Investigator</strong> of the
-          <em>Dental Implant Detection Project</em>, a collaborative effort between NTPU and TMU aimed at improving
-          clinical diagnostics through AI-driven image analysis and automation.
-        </p>
-
-        <a href="https://web.ntpu.edu.tw/~myday/" target="_blank" class="prof-link">Visit Profile</a>
-      </div>
-
-
-      <div class="prof-card">
-        <div class="prof-img">
-          <img src="image/profile.png" alt="Prof. Muhammad Adeel" />
-        </div>
-        <h3>xxxxxxxx</h3>
-        <h4>xxxxxxxxxxxx</h4>
-        <p>xxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
-        <a href=" " target="_blank" class="prof-link">Visit Profile</a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- 🎓 Research Projects -->
-  <section id="projects" class="projects">
-    <h2>Research Projects</h2>
-    <div class="project-grid">
-
-      <!-- ══════════════ 🔵 ONGOING PROJECTS — left / first ══════════════ -->
-
-      <!-- 1️⃣ NTCIR-19 Japanese Medical Emergency Classification -->
-      <div class="project-card ongoing">
-        <span class="status ongoing">Ongoing</span>
-        <span class="date">
-          <h5>2025 – Present</h5>
-        </span>
-        <h3>NTCIR-19: Japanese Medical Emergency Classification</h3>
-        <p>
-          Participating in the <strong>NTCIR-19 MedNLP Shared Task</strong>, hosted by
-          <strong>National Institute of Informatics (NII), Tokyo</strong>.<br><br>
-          Developing <strong>transformer-based NLP models</strong> to classify Japanese medical
-          emergency records for AI-driven clinical triage and decision support in Japanese healthcare systems.
+        <p class="copyright">
+          © <span id="year"></span> Najeeb Ullah · Academic Portfolio
         </p>
       </div>
-
-      <!-- 2️⃣ Fatigue Detection -->
-      <div class="project-card ongoing">
-        <span class="status ongoing">Ongoing</span>
-        <span class="date">
-          <h5>02-2025 – Present</h5>
-        </span>
-        <h3>Effect of Exercise on Human Fatigue and Performance in Healthy Individuals</h3>
-        <p>
-          An <strong>ongoing research project</strong> analyzing physical fatigue through
-          <strong>biosignal data (sEMG &amp; EEG)</strong> using <strong>deep learning</strong> techniques.<br><br>
-          Evaluating muscle activity and performance changes to build real-time fatigue prediction
-          and recovery models for smart healthcare applications.
-        </p>
-        <a href="presentation/fatigue_presentation.pdf" target="_blank" class="ppt-btn">🎥 View Presentation</a>
-      </div>
-
-      <!-- ══════════════ 🟢 COMPLETED PROJECTS — right / last ══════════════ -->
-
-      <!-- 3️⃣ Dental Implant Detection -->
-      <div class="project-card completed">
-        <span class="status completed">Completed</span>
-        <span class="date">
-          <h5>05-2025 – 10-2025</h5>
-        </span>
-        <h3>Development of a Deep Learning for Dental Implant Detection in Panoramic Radiographs</h3>
-        <p>
-          Developed an intelligent <strong>CNN-based deep learning model</strong> to automatically detect dental
-          implants in panoramic radiographs, improving <strong>diagnostic accuracy</strong> and <strong>workflow
-            efficiency</strong> in clinical dentistry.
-        </p>
-        <p>
-          Supervised by <strong>Prof. Min-Yuh Day</strong> at IFIT Lab, NTPU, in collaboration with TMU.
-        </p>
-      </div>
-
-      <!-- 4️⃣ Breast Cancer Awareness Chatbot -->
-      <div class="project-card completed">
-        <span class="status completed">Completed</span>
-        <span class="date">
-          <h5>06-2025 – 10-2025</h5>
-        </span>
-        <h3>SmartCare: An AI Chatbot for Breast Cancer Awareness</h3>
-        <p>
-          A <strong>departmental AI project</strong> promoting early awareness of breast cancer
-          through an interactive chatbot built with <strong>Natural Language Processing (NLP)</strong> and
-          <strong>PyTorch.</strong><br><br>
-          The system provides users with informative guidance on symptoms, prevention, and screening support.
-        </p>
-      </div>
-
-      <!-- 5️⃣ Breast Cancer CAD System -->
-      <div class="project-card completed">
-        <span class="status completed">Completed</span>
-        <span class="date">
-          <h5>07-2025 – 11-2025</h5>
-        </span>
-        <h3>Breast Cancer CAD System Using Deep Learning</h3>
-        <p>
-          Developed a <strong>Computer-Aided Detection (CAD)</strong> system using
-          <strong>CNNs and transfer learning</strong> to classify breast cancer from mammography images
-          with high diagnostic accuracy.<br><br>
-          Supervised by <strong>Prof. Min-Yuh Day</strong> at IFIT Lab, NTPU.
-        </p>
-      </div>
-
-      <!-- 6️⃣ PPOULLMEHR Diabetes Prediction -->
-      <div class="project-card completed">
-        <span class="status completed">Completed</span>
-        <span class="date">
-          <h5>08-2025 – 11-2025</h5>
-        </span>
-        <h3>PPOULLMEHR: LLaMA-Based Diabetes Prediction</h3>
-        <p>
-          Built a <strong>diabetes risk prediction</strong> system fine-tuning
-          <strong>LLaMA 3.2</strong> with clinical health indicators using
-          <strong>Prompt-based learning and LoRA</strong> for accurate patient-level assessment.<br><br>
-          Validated on standard clinical datasets with strong precision and recall metrics.
-        </p>
-      </div>
-
-      <!-- 8️⃣ University Chatbot -->
-      <div class="project-card completed">
-        <span class="status completed">Completed</span>
-        <span class="date">
-          <h5>03-2022 – 01-2023</h5>
-        </span>
-        <h3>HU-University AI Chatbot</h3>
-        <p>
-          A <strong>text-based AI assistant</strong> developed using
-          <strong>Natural Language Processing (NLP)</strong> and <strong>TensorFlow</strong>
-          to automate university inquiries about admissions, merit, sports, and campus services.
-        </p>
-        <a href="presentation/university_chatbot_demo.mp4" target="_blank" class="ppt-btn">🎥 View Presentation</a>
-      </div>
-
-      <!-- 9️⃣ Weed Detection -->
-      <div class="project-card completed">
-        <span class="status completed">Completed</span>
-        <span class="date">
-          <h5>03-2023 – 02-2024</h5>
-        </span>
-        <h3>AI-Based Weed Detection in Agriculture (FYP)</h3>
-        <p>
-          Built an <strong>AI model</strong> using <strong>InceptionV3</strong> and
-          <strong>image processing</strong> to detect and classify weeds in crop images.
-          Integrated <strong>Flask</strong> and <strong>OpenCV</strong> to create a web app
-          that helps farmers identify weeds and make data-driven field decisions.
-        </p>
-        <a href="presentation/weed_detection_presentation.pdf" target="_blank" class="ppt-btn">🎥 View Presentation</a>
-      </div>
-
-    </div>
-  </section>
-  <!-- ⚙️ Skills -->
-  <section id="skills" class="skills">
-    <h2>Technical Skills</h2>
-
-    <div class="skill-grid">
-      <div class="skill-card">
-        <h3>🤖 AI & Machine Learning</h3>
-        <p>PyTorch · TensorFlow · YOLOv8/YOLO11 · OpenCV · CNNs</p>
-      </div>
-
-      <div class="skill-card">
-        <h3>💻 Programming</h3>
-        <p>Python · C++ · SQL · FastAPI · JavaScript (basic)</p>
-      </div>
-
-      <div class="skill-card">
-        <h3>🧠 Tools & Platforms</h3>
-        <p>MATLAB · VS Code · GitHub · Streamlit · Colab</p>
-      </div>
-
-      <div class="skill-card">
-        <h3>🌐 Languages</h3>
-        <p>English · Urdu</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 📜 Certificates Section -->
-  <section id="certificates" class="certificates">
-    <h2>Certificates & Achievements</h2>
-    <div class="cert-grid">
-      <div class="cert-card"><i class="fa-solid fa-microchip"></i> NVIDIA – Generative AI Explained (2025) 🥇</div>
-      <div class="cert-card"><i class="fa-solid fa-graduation-cap"></i> AREE – Academic Research Ethics Education (2025)
-      </div>
-      <div class="cert-card"><i class="fa-solid fa-users"></i> Connected Pakistan Conference – AI Community Member</div>
-      <div class="cert-card"><i class="fa-solid fa-robot"></i> Metrix Tech Fest – AI & Innovation Participant</div>
-      <div class="cert-card"><i class="fa-solid fa-shield-halved"></i>OSHA – Occupational Safety and Health
-        Administration, Taiwan (2025)</div>
-      <div class="cert-card"><i class="fa-solid fa-award"></i>MICROSOFT – Build a computer vision app with Azure
-        Cognitive Services</div>
-    </div>
-  </section>
-
-  <!-- 📚 Research & Publications -->
-  <section id="publications" class="publications">
-    <h2>Publications & Ongoing Research Journey</h2>
-    <p style="text-align:center; max-width:900px; margin:0 auto; line-height:1.8; font-size:1.05rem;">
-      My academic journey is all about exploring how <strong>AI and deep learning</strong>
-      can make a real difference in <strong>healthcare</strong> and <strong>smart systems</strong>.
-      I enjoy working on research that connects technology with practical use — finding ways
-      to make diagnosis, treatment, and health monitoring more accurate and efficient.<br><br>
-    </p>
-
-    <!--<div class="pub-list">
-      <!-- 🦷 Dental Implant Detection -->
-    <!--<div class="pub-card">
-        <h3>1. Deep Learning Model for Dental Implant Detection</h3>
-        <p><em>In collaboration with Taipei Medical University (May 2025 – Ongoing)</em></p>
-        <p>
-          Developing a <strong>YOLO-based deep learning model</strong> for precise detection of dental implants
-          in panoramic radiographs. This research integrates computer vision and clinical insight to enhance
-          diagnostic accuracy and efficiency in dental radiology.
-        </p>
-        <p><strong>Status:</strong> Manuscript in preparation (Target: <em>Oral Diseases, Wiley</em>)</p>
-      </div>-->
-
-    <!-- ⚡ Fatigue Detection -->
-    <!--<div class="pub-card">
-        <h3>2. Physical Fatigue Detection using sEMG and EEG Signals</h3>
-        <p><em>Smart Healthcare Systems Project, NTPU (2025)</em></p>
-        <p>
-          A research-based project analyzing <strong>biosignals (sEMG and EEG)</strong> to detect and classify
-          physical fatigue using deep learning methods. The study aims to contribute toward real-time health
-          monitoring systems for smart healthcare.
-        </p>
-        <p><strong>Status:</strong> Completed as part of Smart Healthcare coursework</p>
-      </div>-->
-
-    <!-- 💬 University Chatbot -->
-    <!--<div class="pub-card">
-        <h3>3. AI-Powered Chatbot for University Administration</h3>
-        <p><em>Undergraduate Project, Hazara University (2023)</em></p>
-        <p>
-          Designed a <strong>text-based NLP chatbot</strong> to automate academic queries such as admissions,
-          merit results, and student support. This system improves communication efficiency between students
-          and university departments.
-        </p>
-        <p><strong>Status:</strong> Completed</p>
-      </div>
-    </div>-->
-
-    <!-- ✨ Future Vision -->
-    <p class="pub-future">
-      🚀As I continue learning and growing in this field, I’m excited to turn my research ideas into meaningful
-      contributions and share them through future publications.</p>
-  </section>
-
-  <!-- 🌈 Divider -->
-  <div class="section-divider"></div>
-
-  <!-- 📫 Contact -->
-  <section id="contact" class="contact">
-    <h2>Get in Touch</h2>
-    <p>Open to collaborations and new ideas in <strong>AI research, healthcare innovation,</strong> and <strong>deep
-        learning.</strong></p>
-
-    <p class="contact-tagline">
-      ✨ Let’s build the future of intelligent healthcare together.
-    </p>
-    <div class="social-links">
-      <a href="mailto:nuhm410@gmail.com" target="_blank">
-        <i class="fa-solid fa-envelope"></i> Email
-      </a>
-      <a href="https://github.com/najeeb-ullahr" target="_blank">
-        <i class="fa-brands fa-github"></i> GitHub
-      </a>
-      <a href="https://www.linkedin.com/in/nur9" target="_blank">
-        <i class="fa-brands fa-linkedin"></i> LinkedIn
-      </a>
-    </div>
-  </section>
-
-  <!-- ⬆️ Back to Top -->
-  <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
-
-  <!-- 🤖 AI Chatbot Widget -->
-  <div class="chatbot-wrapper">
-    <button class="chatbot-fab" id="chatbotToggle" title="Chat with Najeeb's AI Assistant">
-      <span class="fab-icon">💬</span>
-      <span class="fab-ping"></span>
-    </button>
-
-    <div class="chatbot-window" id="chatbotWindow">
-      <div class="chat-header">
-        <div class="chat-avatar">🤖</div>
-        <div class="chat-info">
-          <h4>Najeeb's AI Assistant</h4>
-          <span class="online-dot">● Online</span>
-        </div>
-        <button class="chat-close" id="chatClose">✕</button>
-      </div>
-
-      <div class="chat-messages" id="chatMessages">
-        <div class="msg bot-msg">
-          <div class="msg-bubble">
-            👋 Hi! I'm Najeeb's AI assistant. Ask me about his <strong>research</strong>,
-            <strong>education</strong>, <strong>skills</strong>, or anything else!
-          </div>
-        </div>
-        <div class="chat-suggestions">
-          <button class="suggestion-btn">🔬 Research</button>
-          <button class="suggestion-btn">🎓 Education</button>
-          <button class="suggestion-btn">💻 Skills</button>
-          <button class="suggestion-btn">📬 Contact</button>
-        </div>
-      </div>
-
-      <div class="chat-input-area">
-        <input type="text" id="chatInput" placeholder="Ask me anything..." autocomplete="off" />
-        <button id="chatSend" title="Send">➤</button>
-      </div>
-    </div>
-  </div>
-
-  <footer>
-    <p>© 2025 Najeeb Ullah. Built with ❤️ creativity, and AI.</p>
-  </footer>
-
-  <!-- 📄 Scripts -->
-  <script src="js/app.js"></script>
-  <script src="js/chatbot.js"></script>
-</body>
+    </footer>
+  </body>
 </html>

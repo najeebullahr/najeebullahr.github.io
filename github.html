@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- =========================================================
+       01. DOCUMENT CONFIGURATION
+
+       Defines document encoding, responsive viewport,
+       page information, stylesheet, and JavaScript.
+       ========================================================= -->
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta
+      name="description"
+      content="GitHub profile statistics and public development activity of Najeeb Ullah."
+    />
+
+    <title>GitHub | Najeeb Ullah</title>
+
+    <!-- Main portfolio stylesheet -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <!-- GitHub profile statistics and theme functionality -->
+    <script src="assets/js/github.js" defer></script>
+  </head>
+
+  <body class="github-page">
+    <!-- =========================================================
+       02. GITHUB PAGE HEADER
+
+       Contains:
+       - Navigation back to the main portfolio.
+       - GitHub Statistics page title.
+       - Light / dark theme toggle.
+
+       IMPORTANT:
+       Keep the theme-toggle ID unchanged because github.js
+       uses it to control the website theme.
+       ========================================================= -->
+
+    <header class="github-top">
+      <div class="container github-top-inner">
+        <!-- Return to the main academic portfolio -->
+        <a href="index.html"> ← Home </a>
+
+        <!-- Page heading -->
+        <h1>GitHub Statistics</h1>
+
+        <!-- Light / dark theme toggle -->
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to dark theme"
+          title="Toggle light/dark colors"
+        >
+          ☾
+        </button>
+      </div>
+    </header>
+
+    <!-- =========================================================
+       03. MAIN GITHUB STATISTICS CONTENT
+
+       Two-column layout:
+
+       LEFT:
+       GitHub profile and repository statistics.
+
+       RIGHT:
+       Public GitHub activity and recent repositories.
+
+       DATA SOURCE:
+       GitHub REST API, accessed through assets/js/github.js.
+       ========================================================= -->
+
+    <main class="container github-grid">
+      <!-- =======================================================
+         03.1 GITHUB PROFILE PANEL
+
+         Displays:
+         - Profile photograph
+         - GitHub username
+         - Display name
+         - Profile biography
+         - Public repository count
+         - Repository stars
+         - Programming languages
+         - Direct GitHub profile link
+
+         IMPORTANT:
+         Do not change the existing element IDs because
+         github.js uses them to display GitHub data.
+         ======================================================= -->
+
+      <aside class="github-panel github-profile">
+        <!-- =====================================================
+           GITHUB PROFILE IDENTITY
+           ===================================================== -->
+
+        <div class="github-identity">
+          <!-- GitHub profile photograph -->
+          <div class="github-avatar" id="github-avatar">GH</div>
+
+          <!-- Username and display name -->
+          <div>
+            <p id="github-login">Username not configured</p>
+
+            <h2 id="github-name">Najeeb Ullah</h2>
+          </div>
+        </div>
+
+        <!-- =====================================================
+           GITHUB PROFILE BIOGRAPHY
+
+           Replaced dynamically with the GitHub profile bio.
+           ===================================================== -->
+
+        <p class="muted" id="github-bio">
+          Add your GitHub username in assets/js/github.js to load public
+          information.
+        </p>
+
+        <!-- =====================================================
+           PUBLIC REPOSITORY STATISTICS
+
+           Values are automatically calculated by github.js.
+           ===================================================== -->
+
+        <div class="stat-pair">
+          <!-- Number of public repositories -->
+          <div>
+            <strong id="github-repos"> — </strong>
+
+            <small> Public repositories </small>
+          </div>
+
+          <!-- Stars received by public repositories -->
+          <div>
+            <strong id="github-stars"> — </strong>
+
+            <small> Public repo stars </small>
+          </div>
+        </div>
+
+        <!-- =====================================================
+           PROGRAMMING LANGUAGES
+
+           Shows the most common primary languages across
+           repositories returned by the GitHub API.
+           ===================================================== -->
+
+        <h3>Top Repository Languages</h3>
+
+        <div id="github-languages" class="language-list">
+          <p>Awaiting profile configuration</p>
+        </div>
+
+        <!-- =====================================================
+           DIRECT GITHUB PROFILE LINK
+
+           GitHub Username: najeebullahr
+           Official Profile: https://github.com/najeebullahr
+
+           The link is also updated dynamically by github.js.
+           ===================================================== -->
+
+        <a
+          class="github-profile-link"
+          id="github-link"
+          href="https://github.com/najeebullahr"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visit Najeeb Ullah's GitHub Profile"
+        >
+          View GitHub Profile ↗
+        </a>
+      </aside>
+
+      <!-- =======================================================
+         03.2 GITHUB PUBLIC ACTIVITY PANEL
+
+         Displays:
+         - Recent public activity
+         - Activity heatmap
+         - Public event statistics
+         - Recent public repositories
+
+         DATA SOURCE:
+         GitHub public events and repositories endpoints.
+         ======================================================= -->
+
+      <section class="github-panel github-activity">
+        <!-- =====================================================
+     GITHUB ACTIVITY SECTION
+     ===================================================== -->
+
+        <h2>GitHub Activity & Contributions</h2>
+
+        <p class="muted">
+          Explore my GitHub contribution history, recent public development
+          activity, and publicly available repositories.
+        </p>
+
+        <!-- =====================================================
+           GITHUB ACTIVITY HEATMAP
+
+           Shows recent publicly accessible activity.
+
+           IMPORTANT:
+           This is not the official GitHub annual contribution
+           calendar. It uses recent public events.
+           ===================================================== -->
+        <!-- =====================================================
+     ANNUAL GITHUB CONTRIBUTION CALENDAR
+     Displays the last 365 days of contributions.
+     ===================================================== -->
+<div
+  class="github-heatmap-scroll"
+  role="region"
+  aria-label="Scrollable GitHub contribution calendar"
+  tabindex="0"
+>
+  <div
+    id="github-heatmap"
+    class="activity-heatmap"
+    aria-label="GitHub annual contribution calendar"
+  ></div>
+</div>
+        <!-- Contribution statistics -->
+        <div class="contribution-summary">
+          <div class="contribution-stat">
+            <strong id="github-year-total">—</strong>
+            <span>Total Contributions</span>
+          </div>
+
+          <div class="contribution-stat">
+            <strong id="github-current-streak">—</strong>
+            <span>Current Streak</span>
+          </div>
+
+          <div class="contribution-stat">
+            <strong id="github-longest-streak">—</strong>
+            <span>Longest Streak</span>
+          </div>
+        </div>
+
+        <!-- Contribution data period and status -->
+        <p class="contribution-note" id="github-contribution-note">
+          Loading annual contribution history...
+        </p>
+
+        <!-- =====================================================
+           PUBLIC ACTIVITY METRICS
+
+           Automatically populated by github.js.
+           ===================================================== -->
+
+        <div class="github-metrics">
+          <!-- Total recent public events -->
+          <div>
+            <strong id="github-events"> — </strong>
+
+            <span> Recent public events </span>
+          </div>
+
+          <!-- Recent GitHub push events -->
+          <div>
+            <strong id="github-pushes"> — </strong>
+
+            <span> Recent push events </span>
+          </div>
+
+          <!-- Recent pull-request events -->
+          <div>
+            <strong id="github-prs"> — </strong>
+
+            <span> Recent pull-request events </span>
+          </div>
+        </div>
+
+        <!-- =====================================================
+           RECENT PUBLIC REPOSITORIES
+
+           Displays publicly accessible repositories.
+
+           FUTURE UPDATES:
+           - Repository information is retrieved automatically.
+           - No manual repository entries are required.
+           ===================================================== -->
+
+        <h3>Recent Public Repositories</h3>
+
+        <div id="github-repo-list" class="github-repo-list">
+          <p>Configure your username to load repositories.</p>
+        </div>
+
+        <!-- =====================================================
+           GITHUB API INFORMATION
+
+           Explains API limitations and data availability.
+           ===================================================== -->
+
+        <!-- GitHub statistics data-source information -->
+
+        <!-- GitHub statistics data-source information -->
+        <p class="muted small github-data-note">
+          Repository statistics and recent activity are retrieved through the
+          GitHub REST API. Annual contribution data is provided through a
+          third-party service using public GitHub contribution information.
+          Metrics may differ because their sources and counting methods vary.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
